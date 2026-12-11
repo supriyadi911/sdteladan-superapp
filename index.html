@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0f294a" id="meta-theme-color">
+  <meta name="description" content="SDN TELADAN SUPER APP - Satu Pintu Layanan Digital Sekolah">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SDN Teladan">
+  <title>SDN TELADAN SUPER APP</title>
+
+  <!-- Ikon Tab Browser (SVG Inline Data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f294a'/%3E%3Cpath d='M32 14L12 24l20 10 20-10-20-10z' fill='%23f59e0b'/%3E%3Cpath d='M18 30v12c0 4 6.3 8 14 8s14-4 14-8V30l-14 7-14-7z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & DESIGN TOKENS (CSS3 MURNI)
+       ========================================================================== */
+    :root {
+      --primary: #0f294a;          /* Biru Navy Utama */
+      --primary-light: #1e4b85;    /* Biru Modern */
+      --primary-soft: #e8f0fe;     /* Latar Aksen Biru Lembut */
+      --accent: #f59e0b;           /* Kuning Keemasan */
+      --accent-dark: #d97706;
+      --bg-body: #f1f5f9;          /* Latar Belakang Terang */
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 41, 74, 0.10);
+      --shadow-card-hover: 0 12px 28px rgba(15, 41, 74, 0.15);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --nav-height: 68px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Tema Gelap (Dark Mode) */
+    [data-theme="dark"] {
+      --bg-body: #0b1120;
+      --bg-card: #151f32;
+      --bg-input: #1e293b;
+      --primary-soft: rgba(37, 99, 235, 0.18);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #243249;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: var(--font-family);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-height) + 16px);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       3. HEADER APLIKASI (GAYA ANDROID MODERN)
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(15, 41, 74, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-logo svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       4. CONTAINER & HALAMAN (VIEW ROUTING)
+       ========================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeSlideUp 0.26s ease forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       5. DASHBOARD: BANNER SAMBUTAN & GRID 4 KARTU
+       ========================================================================== */
+    .welcome-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .welcome-card::after {
+      content: '';
+      position: absolute;
+      top: -36px;
+      right: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.18);
+      pointer-events: none;
+    }
+
+    .welcome-card::before {
+      content: '';
+      position: absolute;
+      bottom: -48px;
+      right: 48px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-heading {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 560px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pwa-install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pwa-install-banner.show {
+      display: flex;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .section-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Grid Responsif: Mobile 2 kolom, Tablet 2-4 kolom, Desktop 4 kolom */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .main-container {
+        padding: 24px;
+      }
+      .apps-grid {
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .apps-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    /* Kartu Subaplikasi */
+    .app-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      user-select: none;
+      text-align: left;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--primary-light);
+    }
+
+    .app-card:active {
+      transform: scale(0.97);
+    }
+
+    .app-card.is-disabled {
+      opacity: 0.62;
+      filter: grayscale(0.4);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .app-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    [data-theme="dark"] .app-icon-box {
+      color: #93c5fd;
+    }
+
+    .app-icon-box.accent-gold {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-dark);
+    }
+
+    [data-theme="dark"] .app-icon-box.accent-gold {
+      color: #fbbf24;
+    }
+
+    .app-card:hover .app-icon-box {
+      transform: scale(1.06);
+    }
+
+    .status-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .status-pill.ready {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    [data-theme="dark"] .status-pill.ready {
+      color: #34d399;
+    }
+
+    .status-pill.unconfigured {
+      background: rgba(245, 158, 11, 0.15);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .status-pill.unconfigured {
+      color: #fbbf24;
+    }
+
+    .status-pill.inactive {
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+    }
+
+    [data-theme="dark"] .status-pill.inactive {
+      color: #f87171;
+    }
+
+    .app-card-body {
+      flex: 1;
+      margin-bottom: 14px;
+    }
+
+    .app-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .app-card-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .app-card-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background var(--transition);
+    }
+
+    .app-card:hover .app-card-btn {
+      background: var(--primary-light);
+    }
+
+    .app-card.is-unconfigured .app-card-btn,
+    .app-card.is-disabled .app-card-btn {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Footer Dashboard */
+    .app-footer {
+      text-align: center;
+      padding: 20px 12px 10px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 8px;
+    }
+
+    .footer-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+
+    [data-theme="dark"] .footer-title {
+      color: #93c5fd;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 2px 0 4px;
+    }
+
+    .footer-copy {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       6. HALAMAN TENTANG
+       ========================================================================== */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .about-logo-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-logo-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .about-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       7. HALAMAN PENGATURAN ADMIN (LOGIN & PANEL KONFIGURASI)
+       ========================================================================== */
+    .login-box {
+      max-width: 420px;
+      margin: 18px auto;
+    }
+
+    .security-notice {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Tab Menu Admin */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .admin-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .admin-tab-btn {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.22);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity var(--transition), background var(--transition);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-input);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      opacity: 0.9;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Toggle Switch */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-input {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      position: relative;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    [data-theme="dark"] .switch-input {
+      background: #334155;
+    }
+
+    .switch-input::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch-input:checked {
+      background: var(--success);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(20px);
+    }
+
+    /* Kartu Pengaturan Subaplikasi */
+    .subapp-config-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subapp-config-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Color Swatches */
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--accent);
+      transform: scale(1.12);
+    }
+
+    /* Pratinjau Mini Dashboard di Pengaturan Tampilan */
+    .preview-phone {
+      border: 2px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-body);
+      max-width: 360px;
+      margin: 12px auto 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .preview-header {
+      padding: 12px 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preview-body {
+      padding: 12px;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       8. BOTTOM NAVIGATION BAR (MOBILE-FIRST)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      box-shadow: 0 -4px 18px rgba(15, 41, 74, 0.08);
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 100%;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .nav-item.active {
+      color: #60a5fa;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       9. TOAST NOTIFICATION, MODAL KONFIRMASI & LOADING OVERLAY
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.25s ease forwards;
+      pointer-events: auto;
+    }
+
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error   { border-left: 4px solid var(--danger); }
+    .toast.warning { border-left: 4px solid var(--warning); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .loading-pill {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+      z-index: 80;
+    }
+
+    .loading-pill.show {
+      display: inline-flex;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER APLIKASI
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group" id="header-brand-click" title="Kembali ke Beranda">
+        <div class="brand-logo" id="header-logo-container"></div>
+        <div class="brand-text">
+          <div class="brand-title" id="header-app-name">SDN TELADAN SUPER APP</div>
+          <div class="brand-subtitle" id="header-app-subtitle">Portal Digital SDN Teladan</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-quick-theme" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema">
+          <!-- Ikon Bulan/Matahari dirender via JS -->
+        </button>
+        <button type="button" class="icon-btn" id="btn-header-settings" aria-label="Pengaturan Admin" title="Pengaturan Admin">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       KONTEN UTAMA (3 HALAMAN: BERANDA, TENTANG, PENGATURAN ADMIN)
+       ====================================================================== -->
+  <main class="main-container">
+
+    <!-- 1. HALAMAN BERANDA (DASHBOARD) -->
+    <section id="view-home" class="page-view active" aria-label="Halaman Beranda">
+      <!-- Banner Sambutan -->
+      <div class="welcome-card">
+        <div class="welcome-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="current-date-text">Memuat tanggal...</span>
+        </div>
+        <h1 class="welcome-heading">Selamat Datang</h1>
+        <p class="welcome-desc" id="welcome-desc-text">Pusat Akses Aplikasi Digital SDN Teladan</p>
+      </div>
+
+      <!-- Banner Instalasi PWA (Muncul Otomatis jika Browser Mendukung) -->
+      <div class="pwa-install-banner" id="pwa-install-banner">
+        <div>
+          <div style="font-weight:700;font-size:0.86rem;">Pasang di Layar Utama</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Akses cepat seperti aplikasi Android.</div>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-install-pwa">Pasang</button>
+      </div>
+
+      <!-- Header Menu Utama -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="section-title-bar"></span>
+          Layanan Digital Sekolah
+        </h2>
+        <span class="section-count" id="active-apps-count">4 Layanan</span>
+      </div>
+
+      <!-- Grid 4 Kartu Subaplikasi -->
+      <div class="apps-grid" id="apps-grid-container"></div>
+
+      <!-- Footer Dashboard -->
+      <footer class="app-footer">
+        <div class="footer-title" id="footer-app-name">SDN TELADAN SUPER APP</div>
+        <div class="footer-tagline">Satu Pintu Menuju Sekolah Digital</div>
+        <div class="footer-copy">&copy; 2026 SDN Teladan. All Rights Reserved.</div>
+      </footer>
+    </section>
+
+    <!-- 2. HALAMAN TENTANG -->
+    <section id="view-about" class="page-view" aria-label="Halaman Tentang">
+      <div class="panel-card about-hero">
+        <div class="about-logo-lg" id="about-logo-container"></div>
+        <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:4px;" id="about-app-name">SDN TELADAN SUPER APP</h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">Satu Pintu Layanan Digital Sekolah</p>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:8px;">Tujuan Pembuatan Aplikasi</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">
+          <strong>SDN TELADAN SUPER APP</strong> dikembangkan sebagai portal penghubung (<em>gateway</em>) resmi yang menyatukan seluruh layanan digital sekolah dalam satu antarmuka yang ringan, cepat, dan mudah diakses oleh guru, kepala sekolah, serta tenaga kependidikan melalui perangkat seluler maupun komputer.
+        </p>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:4px;">Empat Layanan Digital Terintegrasi</h3>
+        <p style="font-size:0.8rem;color:var(--text-muted);">Status tautan layanan yang terhubung pada portal ini:</p>
+        <ul class="about-list" id="about-services-list"></ul>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:6px;">Informasi Teknis</h3>
+        <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+          Aplikasi ini berperan murni sebagai portal tautan menuju masing-masing sistem informasi sekolah yang sudah tersedia. Seluruh konfigurasi URL, identitas, dan preferensi tema disimpan secara lokal pada browser perangkat ini menggunakan <strong>LocalStorage</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN PENGATURAN ADMIN -->
+    <section id="view-admin" class="page-view" aria-label="Halaman Pengaturan Admin">
+
+      <!-- 3A. FORM LOGIN ADMIN -->
+      <div id="admin-login-panel" class="panel-card login-box">
+        <div style="text-align:center;margin-bottom:18px;">
+          <div style="width:52px;height:52px;border-radius:15px;background:var(--primary-soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h2 style="font-size:1.15rem;font-weight:800;">Login Administrator</h2>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Masuk untuk mengatur URL aplikasi dan tampilan portal.</p>
+        </div>
+
+        <form id="admin-login-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="login-username">Username Admin</label>
+            <input type="text" id="login-username" class="form-control" placeholder="Masukkan username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password Admin</label>
+            <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Masuk ke Pengaturan</button>
+        </form>
+
+        <div class="security-notice">
+          <strong>Catatan Keamanan (Versi HTML Murni):</strong><br>
+          Autentikasi ini hanya berfungsi sebagai pengamanan antarmuka lokal (<em>client-side</em>) pada perangkat ini, bukan keamanan server. Jangan menyimpan kata sandi sensitif pada kode frontend untuk penggunaan produksi berskala luas.<br>
+          <span style="display:inline-block;margin-top:6px;opacity:0.9;">Kredensial bawaan awal: <strong>admin</strong> / <strong>teladan2026</strong></span>
+        </div>
+      </div>
+
+      <!-- 3B. PANEL KONFIGURASI ADMIN (SETELAH LOGIN) -->
+      <div id="admin-dashboard-panel" style="display:none;">
+        <div class="admin-topbar">
+          <div>
+            <h2 style="font-size:1.18rem;font-weight:800;">Pengaturan Administrator</h2>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Kelola identitas, tautan 4 subaplikasi, tampilan, dan keamanan.</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Logout
+          </button>
+        </div>
+
+        <!-- Tab Navigasi Admin -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-tab="tab-apps">4 Subaplikasi</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-identity">Identitas</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-appearance">Tampilan &amp; Pratinjau</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-security">Keamanan &amp; Data</button>
+        </div>
+
+        <!-- TAB 1: PENGATURAN 4 SUBAPLIKASI -->
+        <div id="tab-apps" class="admin-section active">
+          <div id="subapps-form-list"></div>
+        </div>
+
+        <!-- TAB 2: IDENTITAS APLIKASI -->
+        <div id="tab-identity" class="admin-section">
+          <div class="panel-card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Identitas Aplikasi &amp; Sekolah</h3>
+            <form id="identity-form">
+              <div class="form-group">
+                <label class="form-label" for="cfg-app-name">Nama Aplikasi</label>
+                <input type="text" id="cfg-app-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cfg-school-name">Subjudul / Nama Sekolah (Header)</label>
+                <input type="text" id="cfg-school-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cfg-app-desc">Deskripsi Sambutan Dashboard</label>
+                <textarea id="cfg-app-desc" class="form-control" rows="2" required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cfg-logo-upload">Unggah Logo Sekolah (PNG / JPG / SVG)</label>
+                <input type="file" id="cfg-logo-upload" class="form-control" accept="image/*">
+                <div class="form-hint">Logo otomatis dikompresi ringan agar optimal di LocalStorage.</div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-reset-logo">Gunakan Logo Bawaan</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Identitas</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 3: TAMPILAN & PRATINJAU -->
+        <div id="tab-appearance" class="admin-section">
+          <div class="panel-card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Tema &amp; Warna Utama</h3>
+
+            <div class="form-group">
+              <label class="form-label">Mode Tampilan</label>
+              <div class="btn-row" style="margin-top:4px;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-theme-light">Mode Terang</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-theme-dark">Mode Gelap</button>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:16px;">
+              <label class="form-label">Warna Tema Utama</label>
+              <div class="color-swatches" id="color-swatches">
+                <button type="button" class="swatch-btn" data-color="#0f294a" style="background:#0f294a;" title="Biru Navy Teladan"></button>
+                <button type="button" class="swatch-btn" data-color="#1d4ed8" style="background:#1d4ed8;" title="Biru Modern"></button>
+                <button type="button" class="swatch-btn" data-color="#0f766e" style="background:#0f766e;" title="Hijau Toska"></button>
+                <button type="button" class="swatch-btn" data-color="#166534" style="background:#166534;" title="Hijau Zamrud"></button>
+                <button type="button" class="swatch-btn" data-color="#7f1d1d" style="background:#7f1d1d;" title="Merah Marun"></button>
+                <input type="color" id="cfg-custom-color" title="Pilih warna kustom" style="width:36px;height:36px;border:none;border-radius:50%;cursor:pointer;background:none;">
+              </div>
+            </div>
+
+            <!-- Pratinjau Langsung Dashboard -->
+            <div style="margin-top:20px;">
+              <label class="form-label">Pratinjau Tampilan Dashboard</label>
+              <div class="preview-phone">
+                <div class="preview-header" id="preview-header-bg">
+                  <div class="brand-logo" style="width:32px;height:32px;border-radius:9px;" id="preview-logo-box"></div>
+                  <div style="min-width:0;">
+                    <div style="font-size:0.78rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="preview-title">SDN TELADAN SUPER APP</div>
+                    <div style="font-size:0.65rem;opacity:0.85;" id="preview-subtitle">Portal Digital SDN Teladan</div>
+                  </div>
+                </div>
+                <div class="preview-body">
+                  <div id="preview-welcome-bg" style="border-radius:12px;padding:10px;color:#fff;font-size:0.74rem;">
+                    <div style="font-weight:800;">Selamat Datang</div>
+                    <div style="opacity:0.9;font-size:0.66rem;" id="preview-desc">Pusat Akses Aplikasi Digital SDN Teladan</div>
+                  </div>
+                  <div class="preview-grid" id="preview-cards-grid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: KEAMANAN, RESET & PWA -->
+        <div id="tab-security" class="admin-section">
+          <div class="panel-card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Ubah Kredensial Admin</h3>
+            <form id="security-form" autocomplete="off">
+              <div class="form-group">
+                <label class="form-label" for="sec-new-user">Username Admin Baru</label>
+                <input type="text" id="sec-new-user" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sec-old-pass">Password Saat Ini</label>
+                <input type="password" id="sec-old-pass" class="form-control" placeholder="Wajib diisi untuk verifikasi" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sec-new-pass">Password Baru</label>
+                <input type="password" id="sec-new-pass" class="form-control" placeholder="Minimal 6 karakter" minlength="6" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan Keamanan</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px;">File PWA untuk Hosting HTTPS</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">
+              Jika Anda mengunggah <code>index.html</code> ke server HTTPS, unduh kedua file berikut dan letakkan di folder yang sama agar aplikasi dapat dipasang penuh sebagai PWA.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-dl-manifest">Unduh manifest.json</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-dl-sw">Unduh service-worker.js</button>
+            </div>
+          </div>
+
+          <div class="panel-card" style="border-color:rgba(239,68,68,0.35);">
+            <h3 style="font-size:1rem;font-weight:700;color:var(--danger);margin-bottom:6px;">Reset Konfigurasi</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">
+              Mengembalikan seluruh nama aplikasi, URL, tema, logo, dan kredensial ke pengaturan bawaan pabrik.
+            </p>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all">Reset Semua Konfigurasi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       BOTTOM NAVIGATION BAR
+       ====================================================================== -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-view="view-home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="nav-item" data-view="view-about">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>Tentang</span>
+      </button>
+      <button type="button" class="nav-item" data-view="view-admin">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Pengaturan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Loading Pill Ringan -->
+  <div class="loading-pill" id="loading-pill">
+    <span class="spinner"></span>
+    <span id="loading-text">Membuka aplikasi...</span>
+  </div>
+
+  <!-- Modal Konfirmasi Kustom (Pengganti confirm/alert) -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="modal-title">Konfirmasi</h3>
+      <p class="modal-message" id="modal-message">Apakah Anda yakin?</p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" id="modal-cancel">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modal-confirm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       JAVASCRIPT VANILLA (TANPA FRAMEWORK)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. KONFIGURASI DEFAULT & KONSTANTA
+         -------------------------------------------------------------------- */
+      const STORAGE_KEY = 'sdn_teladan_superapp_config_v1';
+
+      // SVG Logo Bawaan Sekolah (Ringan & Tajam)
+      const DEFAULT_LOGO_SVG = `
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 10L8 22L32 34L56 22L32 10Z" fill="#f59e0b"/>
+          <path d="M16 29V43C16 47.5 23.2 52 32 52C40.8 52 48 47.5 48 43V29L32 37L16 29Z" fill="#ffffff"/>
+          <circle cx="54" cy="36" r="3" fill="#fde68a"/>
+          <path d="M54 23V34" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `;
+
+      // Ikon SVG untuk Kartu Aplikasi
+      const ICONS = {
+        school: `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V9l7-4 7 4v12"></path>
+            <path d="M9 21v-6h6v6"></path>
+            <path d="M12 5V2"></path>
+            <path d="M12 2h3l-1 2 1 2h-3"></path>
+          </svg>
+        `,
+        journal: `
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            <line x1="8" y1="11" x2="16" y2="11"></line>
+            <line x1="8" y1="15" x2="14" y2="15"></line>
+          </svg>
+        `,
+        sun: `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        `,
+        moon: `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        `
+      };
+
+      function getDefaultConfig() {
+        return {
+          identity: {
+            appName: 'SDN TELADAN SUPER APP',
+            schoolName: 'Portal Digital SDN Teladan',
+            description: 'Pusat Akses Aplikasi Digital SDN Teladan',
+            logoDataUrl: ''
+          },
+          appearance: {
+            theme: 'light',
+            primaryColor: '#0f294a'
+          },
+          admin: {
+            username: 'admin',
+            // Disimpan ter-encode ringan hanya untuk contoh demo lokal tanpa server
+            passwordHash: btoa('teladan2026')
+          },
+          apps: [
+            {
+              id: 'manajemen-sdn2',
+              name: 'Manajemen SDN 2 Rawa Laut',
+              description: 'Sistem Informasi dan Manajemen Sekolah',
+              icon: 'school',
+              url: '',
+              active: true
+            },
+            {
+              id: 'manajemen-sdn3',
+              name: 'Manajemen SDN 3 Rawa Laut',
+              description: 'Sistem Informasi dan Manajemen Sekolah',
+              icon: 'school',
+              url: '',
+              active: true
+            },
+            {
+              id: 'jurnal-sdn2',
+              name: 'Jurnal KAIH SDN 2 Rawa Laut',
+              description: 'Jurnal Kegiatan dan Aktivitas Harian',
+              icon: 'journal',
+              url: '',
+              active: true
+            },
+            {
+              id: 'jurnal-sdn3',
+              name: 'Jurnal KAIH SDN 3 Rawa Laut',
+              description: 'Jurnal Kegiatan dan Aktivitas Harian',
+              icon: 'journal',
+              url: '',
+              active: true
+            }
+          ]
+        };
+      }
+
+      /* --------------------------------------------------------------------
+         2. STATE APLIKASI & LOCALSTORAGE HELPER
+         -------------------------------------------------------------------- */
+      let appConfig = loadConfig();
+      let isAdminLoggedIn = false;
+      let deferredPwaPrompt = null;
+      let pendingConfirmCallback = null;
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultConfig();
+          const parsed = JSON.parse(raw);
+          const defaults = getDefaultConfig();
+          return {
+            identity: Object.assign({}, defaults.identity, parsed.identity || {}),
+            appearance: Object.assign({}, defaults.appearance, parsed.appearance || {}),
+            admin: Object.assign({}, defaults.admin, parsed.admin || {}),
+            apps: Array.isArray(parsed.apps) && parsed.apps.length === 4 ? parsed.apps : defaults.apps
+          };
+        } catch (err) {
+          console.error('Gagal memuat konfigurasi LocalStorage:', err);
+          return getDefaultConfig();
+        }
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+          return true;
+        } catch (err) {
+          console.error('Gagal menyimpan konfigurasi ke LocalStorage:', err);
+          showToast('Gagal menyimpan ke penyimpanan lokal. Pastikan ruang penyimpanan tersedia.', 'error');
+          return false;
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         3. UTILITAS: VALIDASI URL, WARNA, TANGGAL, TOAST, MODAL
+         -------------------------------------------------------------------- */
+      function isValidHttpUrl(value) {
+        if (!value || typeof value !== 'string') return false;
+        const trimmed = value.trim();
+        if (!trimmed) return false;
+        try {
+          const url = new URL(trimmed);
+          return url.protocol === 'http:' || url.protocol === 'https:';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Menghasilkan variasi warna lebih terang untuk gradasi header
+      function lightenHex(hex, percent) {
+        try {
+          let clean = hex.replace('#', '');
+          if (clean.length === 3) {
+            clean = clean.split('').map(c => c + c).join('');
+          }
+          const num = parseInt(clean, 16);
+          const r = Math.min(255, ((num >> 16) & 255) + Math.round(255 * (percent / 100)));
+          const g = Math.min(255, ((num >> 8) & 255) + Math.round(255 * (percent / 100)));
+          const b = Math.min(255, (num & 255) + Math.round(255 * (percent / 100)));
+          return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+        } catch (_) {
+          return '#1e4b85';
+        }
+      }
+
+      function formatIndonesianDate(dateObj) {
+        const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const bulan = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        return `${hari[dateObj.getDay()]}, ${dateObj.getDate()} ${bulan[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-8px)';
+          toast.style.transition = '0.22s ease';
+          setTimeout(() => toast.remove(), 240);
+        }, 3000);
+      }
+
+      function showConfirmModal(title, message, onConfirm, isDanger = false) {
+        const modal = document.getElementById('confirm-modal');
+        const confirmBtn = document.getElementById('modal-confirm');
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = message;
+        confirmBtn.className = isDanger ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm';
+        pendingConfirmCallback = onConfirm;
+        modal.classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirm-modal').classList.remove('open');
+        pendingConfirmCallback = null;
+      }
+
+      function showLoadingBrief(text) {
+        const pill = document.getElementById('loading-pill');
+        document.getElementById('loading-text').textContent = text;
+        pill.classList.add('show');
+        setTimeout(() => pill.classList.remove('show'), 950);
+      }
+
+      /* --------------------------------------------------------------------
+         4. RENDERING UI UTAMA (HEADER, DASHBOARD, TENTANG, TEMA)
+         -------------------------------------------------------------------- */
+      function renderLogoInto(containerEl) {
+        if (appConfig.identity.logoDataUrl) {
+          containerEl.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = appConfig.identity.logoDataUrl;
+          img.alt = 'Logo Sekolah';
+          containerEl.appendChild(img);
+        } else {
+          containerEl.innerHTML = DEFAULT_LOGO_SVG;
+        }
+      }
+
+      function applyThemeAndColors() {
+        const theme = appConfig.appearance.theme === 'dark' ? 'dark' : 'light';
+        const primary = appConfig.appearance.primaryColor || '#0f294a';
+        const primaryLight = lightenHex(primary, 14);
+
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.setProperty('--primary', primary);
+        document.documentElement.style.setProperty('--primary-light', primaryLight);
+
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', primary);
+
+        // Ikon tombol tema cepat di header
+        const quickThemeBtn = document.getElementById('btn-quick-theme');
+        quickThemeBtn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
+
+        // Highlight tombol mode terang/gelap di panel admin
+        const btnLight = document.getElementById('btn-theme-light');
+        const btnDark = document.getElementById('btn-theme-dark');
+        if (btnLight && btnDark) {
+          btnLight.className = theme === 'light' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+          btnDark.className = theme === 'dark' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        }
+
+        // Highlight color swatch
+        document.querySelectorAll('.swatch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.color.toLowerCase() === primary.toLowerCase());
+        });
+        const customColorInput = document.getElementById('cfg-custom-color');
+        if (customColorInput) customColorInput.value = primary;
+
+        renderLivePreview();
+      }
+
+      function renderIdentity() {
+        const { appName, schoolName, description } = appConfig.identity;
+        document.title = appName;
+        document.getElementById('header-app-name').textContent = appName;
+        document.getElementById('header-app-subtitle').textContent = schoolName;
+        document.getElementById('welcome-desc-text').textContent = description;
+        document.getElementById('footer-app-name').textContent = appName;
+        document.getElementById('about-app-name').textContent = appName;
+
+        renderLogoInto(document.getElementById('header-logo-container'));
+        renderLogoInto(document.getElementById('about-logo-container'));
+        renderLivePreview();
+      }
+
+      function renderDashboardCards() {
+        const grid = document.getElementById('apps-grid-container');
+        grid.innerHTML = '';
+
+        let activeCount = 0;
+
+        appConfig.apps.forEach((app) => {
+          const hasUrl = isValidHttpUrl(app.url);
+          if (app.active) activeCount++;
+
+          const card = document.createElement('div');
+          card.className = 'app-card';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          if (!app.active) card.classList.add('is-disabled');
+          else if (!hasUrl) card.classList.add('is-unconfigured');
+
+          let badgeHtml = '';
+          if (!app.active) {
+            badgeHtml = '<span class="status-pill inactive">Nonaktif</span>';
+          } else if (hasUrl) {
+            badgeHtml = '<span class="status-pill ready">Aktif</span>';
+          } else {
+            badgeHtml = '<span class="status-pill unconfigured">Belum Diatur</span>';
+          }
+
+          const iconClass = app.icon === 'journal' ? 'app-icon-box accent-gold' : 'app-icon-box';
+          const iconSvg = app.icon === 'journal' ? ICONS.journal : ICONS.school;
+
+          card.innerHTML = `
+            <div>
+              <div class="app-card-top">
+                <div class="${iconClass}">${iconSvg}</div>
+                ${badgeHtml}
+              </div>
+              <div class="app-card-body">
+                <h3 class="app-card-title"></h3>
+                <p class="app-card-desc"></p>
+              </div>
+            </div>
+            <div class="app-card-btn">
+              <span>Buka Aplikasi</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </div>
+          `;
+
+          card.querySelector('.app-card-title').textContent = app.name;
+          card.querySelector('.app-card-desc').textContent = app.description;
+
+          const openAction = () => handleOpenSubApp(app);
+          card.addEventListener('click', openAction);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openAction();
+            }
+          });
+
+          grid.appendChild(card);
+        });
+
+        document.getElementById('active-apps-count').textContent = `${activeCount} dari 4 Aktif`;
+        renderAboutServicesList();
+        renderLivePreview();
+      }
+
+      function handleOpenSubApp(app) {
+        if (!app.active) {
+          showToast('Aplikasi sedang dinonaktifkan oleh administrator', 'warning');
+          return;
+        }
+        if (!isValidHttpUrl(app.url)) {
+          showToast('Aplikasi belum dikonfigurasi oleh administrator', 'warning');
+          return;
+        }
+        showLoadingBrief(`Membuka ${app.name}...`);
+        window.open(app.url.trim(), '_blank', 'noopener,noreferrer');
+      }
+
+      function renderAboutServicesList() {
+        const list = document.getElementById('about-services-list');
+        list.innerHTML = '';
+        appConfig.apps.forEach((app, idx) => {
+          const hasUrl = isValidHttpUrl(app.url);
+          const li = document.createElement('li');
+          li.className = 'about-list-item';
+
+          let statusBadge = '<span class="status-pill unconfigured">Belum Diatur</span>';
+          if (!app.active) statusBadge = '<span class="status-pill inactive">Nonaktif</span>';
+          else if (hasUrl) statusBadge = '<span class="status-pill ready">Terhubung</span>';
+
+          li.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-size:0.86rem;font-weight:700;">${idx + 1}. <span class="svc-name"></span></div>
+              <div style="font-size:0.75rem;color:var(--text-muted);" class="svc-desc"></div>
+            </div>
+            ${statusBadge}
+          `;
+          li.querySelector('.svc-name').textContent = app.name;
+          li.querySelector('.svc-desc').textContent = app.description;
+          list.appendChild(li);
+        });
+      }
+
+      function renderLivePreview() {
+        const primary = appConfig.appearance.primaryColor || '#0f294a';
+        const primaryLight = lightenHex(primary, 14);
+        const grad = `linear-gradient(135deg, ${primary} 0%, ${primaryLight} 100%)`;
+
+        const pHeader = document.getElementById('preview-header-bg');
+        const pWelcome = document.getElementById('preview-welcome-bg');
+        if (!pHeader || !pWelcome) return;
+
+        pHeader.style.background = grad;
+        pWelcome.style.background = grad;
+        document.getElementById('preview-title').textContent = appConfig.identity.appName;
+        document.getElementById('preview-subtitle').textContent = appConfig.identity.schoolName;
+        document.getElementById('preview-desc').textContent = appConfig.identity.description;
+        renderLogoInto(document.getElementById('preview-logo-box'));
+
+        const pGrid = document.getElementById('preview-cards-grid');
+        pGrid.innerHTML = '';
+        appConfig.apps.forEach(app => {
+          const item = document.createElement('div');
+          item.className = 'preview-mini-card';
+          item.style.opacity = app.active ? '1' : '0.45';
+          item.textContent = app.name;
+          pGrid.appendChild(item);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         5. RENDERING PANEL ADMIN & LOGIKA FORMULIR
+         -------------------------------------------------------------------- */
+      function populateAdminForms() {
+        // Identitas
+        document.getElementById('cfg-app-name').value = appConfig.identity.appName;
+        document.getElementById('cfg-school-name').value = appConfig.identity.schoolName;
+        document.getElementById('cfg-app-desc').value = appConfig.identity.description;
+
+        // Keamanan
+        document.getElementById('sec-new-user').value = appConfig.admin.username;
+        document.getElementById('sec-old-pass').value = '';
+        document.getElementById('sec-new-pass').value = '';
+
+        // 4 Subaplikasi
+        const container = document.getElementById('subapps-form-list');
+        container.innerHTML = '';
+
+        appConfig.apps.forEach((app, index) => {
+          const card = document.createElement('div');
+          card.className = 'subapp-config-card';
+
+          card.innerHTML = `
+            <div class="subapp-config-head">
+              <div style="font-weight:700;font-size:0.94rem;">Aplikasi ${index + 1}</div>
+              <label class="switch-wrap">
+                <span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);" id="status-lbl-${index}">
+                  ${app.active ? 'Aktif' : 'Nonaktif'}
+                </span>
+                <input type="checkbox" class="switch-input" id="app-active-${index}" ${app.active ? 'checked' : ''}>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-name-${index}">Nama Aplikasi</label>
+              <input type="text" class="form-control" id="app-name-${index}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-desc-${index}">Deskripsi Singkat</label>
+              <input type="text" class="form-control" id="app-desc-${index}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-url-${index}">Alamat URL Aplikasi</label>
+              <input type="url" class="form-control" id="app-url-${index}" placeholder="https://contoh-aplikasi-sekolah.sch.id">
+              <div class="form-hint">Awali dengan https:// atau http://. Kosongkan jika belum tersedia.</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-app-${index}">Simpan</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-test-app-${index}">Uji Coba URL</button>
+            </div>
+          `;
+
+          container.appendChild(card);
+
+          // Isi nilai aman via property value
+          document.getElementById(`app-name-${index}`).value = app.name;
+          document.getElementById(`app-desc-${index}`).value = app.description;
+          document.getElementById(`app-url-${index}`).value = app.url || '';
+
+          // Event Toggle Aktif/Nonaktif
+          const toggleEl = document.getElementById(`app-active-${index}`);
+          toggleEl.addEventListener('change', () => {
+            appConfig.apps[index].active = toggleEl.checked;
+            document.getElementById(`status-lbl-${index}`).textContent = toggleEl.checked ? 'Aktif' : 'Nonaktif';
+            if (saveConfig()) {
+              renderDashboardCards();
+              showToast(`${appConfig.apps[index].name} ${toggleEl.checked ? 'diaktifkan' : 'dinonaktifkan'}`, 'success');
+            }
+          });
+
+          // Event Simpan per Aplikasi
+          document.getElementById(`btn-save-app-${index}`).addEventListener('click', () => {
+            const newName = document.getElementById(`app-name-${index}`).value.trim();
+            const newDesc = document.getElementById(`app-desc-${index}`).value.trim();
+            const newUrl = document.getElementById(`app-url-${index}`).value.trim();
+
+            if (!newName) {
+              showToast('Nama aplikasi tidak boleh kosong', 'error');
+              return;
+            }
+            if (newUrl && !isValidHttpUrl(newUrl)) {
+              showToast('Format URL tidak valid. Gunakan awalan https:// atau http://', 'error');
+              return;
+            }
+
+            appConfig.apps[index].name = newName;
+            appConfig.apps[index].description = newDesc || 'Layanan Digital Sekolah';
+            appConfig.apps[index].url = newUrl;
+            appConfig.apps[index].active = toggleEl.checked;
+
+            if (saveConfig()) {
+              renderDashboardCards();
+              showToast(`Pengaturan "${newName}" berhasil disimpan`, 'success');
+            }
+          });
+
+          // Event Uji Coba URL
+          document.getElementById(`btn-test-app-${index}`).addEventListener('click', () => {
+            const testUrl = document.getElementById(`app-url-${index}`).value.trim();
+            if (!testUrl) {
+              showToast('Masukkan alamat URL terlebih dahulu untuk diuji', 'warning');
+              return;
+            }
+            if (!isValidHttpUrl(testUrl)) {
+              showToast('Format URL tidak valid. Harus diawali https:// atau http://', 'error');
+              return;
+            }
+            window.open(testUrl, '_blank', 'noopener,noreferrer');
+          });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         6. NAVIGASI HALAMAN & TAB ADMIN
+         -------------------------------------------------------------------- */
+      function switchPage(viewId) {
+        document.querySelectorAll('.page-view').forEach(section => {
+          section.classList.toggle('active', section.id === viewId);
+        });
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateAdminAuthUI() {
+        document.getElementById('admin-login-panel').style.display = isAdminLoggedIn ? 'none' : 'block';
+        document.getElementById('admin-dashboard-panel').style.display = isAdminLoggedIn ? 'block' : 'none';
+        if (isAdminLoggedIn) {
+          populateAdminForms();
+          applyThemeAndColors();
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         7. PWA: MANIFEST DINAMIS, SERVICE WORKER & GENERATOR UNDUHAN
+         -------------------------------------------------------------------- */
+      function buildManifestObject() {
+        const iconSvgUri = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f294a'/%3E%3Cpath d='M256 104L88 188l168 84 168-84-168-84z' fill='%23f59e0b'/%3E%3Cpath d='M136 240v104c0 34 54 68 120 68s120-34 120-68V240l-120 60-120-60z' fill='%23ffffff'/%3E%3C/svg%3E";
+        return {
+          name: appConfig.identity.appName,
+          short_name: 'SDN Teladan',
+          description: 'Satu Pintu Layanan Digital Sekolah',
+          start_url: './index.html',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#f1f5f9',
+          theme_color: appConfig.appearance.primaryColor || '#0f294a',
+          icons: [
+            { src: iconSvgUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconSvgUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+      }
+
+      function initPWA() {
+        try {
+          // Sisipkan manifest dinamis agar browser mengenali metadata PWA
+          const manifestBlob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (_) {
+          // Abaikan jika lingkungan tidak mendukung Blob URL manifest
+        }
+
+        // Daftarkan service-worker.js secara otomatis jika dihosting di HTTPS
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          navigator.serviceWorker.register('./service-worker.js').catch(() => {
+            // Normal jika service-worker.js belum diunggah di server
+          });
+        }
+
+        // Tangkap event instalasi PWA pada perangkat Android / Chrome
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPwaPrompt = e;
+          document.getElementById('pwa-install-banner').classList.add('show');
+        });
+      }
+
+      function downloadTextFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* --------------------------------------------------------------------
+         8. EVENT LISTENERS & INISIALISASI
+         -------------------------------------------------------------------- */
+      function bindEvents() {
+        // Navigasi Bawah & Header
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => switchPage(btn.dataset.view));
+        });
+        document.getElementById('header-brand-click').addEventListener('click', () => switchPage('view-home'));
+        document.getElementById('btn-header-settings').addEventListener('click', () => switchPage('view-admin'));
+
+        // Toggle Cepat Tema Terang/Gelap di Header
+        document.getElementById('btn-quick-theme').addEventListener('click', () => {
+          appConfig.appearance.theme = appConfig.appearance.theme === 'dark' ? 'light' : 'dark';
+          saveConfig();
+          applyThemeAndColors();
+        });
+
+        // Tombol Install PWA
+        document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+          if (!deferredPwaPrompt) return;
+          deferredPwaPrompt.prompt();
+          const result = await deferredPwaPrompt.userChoice;
+          if (result.outcome === 'accepted') {
+            showToast('Aplikasi sedang dipasang ke layar utama', 'success');
+          }
+          deferredPwaPrompt = null;
+          document.getElementById('pwa-install-banner').classList.remove('show');
+        });
+
+        // Login Admin
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const user = document.getElementById('login-username').value.trim();
+          const pass = document.getElementById('login-password').value;
+
+          if (user === appConfig.admin.username && btoa(pass) === appConfig.admin.passwordHash) {
+            isAdminLoggedIn = true;
+            document.getElementById('login-password').value = '';
+            updateAdminAuthUI();
+            showToast('Berhasil masuk sebagai Administrator', 'success');
+          } else {
+            showToast('Username atau password admin salah', 'error');
+          }
+        });
+
+        // Logout Admin
+        document.getElementById('btn-admin-logout').addEventListener('click', () => {
+          isAdminLoggedIn = false;
+          updateAdminAuthUI();
+          showToast('Anda telah keluar dari mode Administrator', 'success');
+        });
+
+        // Tab di Panel Admin
+        document.querySelectorAll('.admin-tab-btn').forEach(tabBtn => {
+          tabBtn.addEventListener('click', () => {
+            const target = tabBtn.dataset.tab;
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            tabBtn.classList.add('active');
+            document.getElementById(target).classList.add('active');
+          });
+        });
+
+        // Simpan Identitas Aplikasi
+        document.getElementById('identity-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          appConfig.identity.appName = document.getElementById('cfg-app-name').value.trim() || 'SDN TELADAN SUPER APP';
+          appConfig.identity.schoolName = document.getElementById('cfg-school-name').value.trim() || 'Portal Digital SDN Teladan';
+          appConfig.identity.description = document.getElementById('cfg-app-desc').value.trim() || 'Pusat Akses Aplikasi Digital SDN Teladan';
+          if (saveConfig()) {
+            renderIdentity();
+            showToast('Identitas aplikasi berhasil diperbarui', 'success');
+          }
+        });
+
+        // Unggah & Kompresi Logo Sekolah
+        document.getElementById('cfg-logo-upload').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            showToast('File harus berupa gambar (PNG, JPG, atau SVG)', 'error');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              // Resize maksimal 180x180 agar ringan di LocalStorage
+              const maxDim = 180;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              appConfig.identity.logoDataUrl = canvas.toDataURL('image/png', 0.88);
+              if (saveConfig()) {
+                renderIdentity();
+                showToast('Logo sekolah berhasil diperbarui', 'success');
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Reset Logo ke Bawaan
+        document.getElementById('btn-reset-logo').addEventListener('click', () => {
+          appConfig.identity.logoDataUrl = '';
+          document.getElementById('cfg-logo-upload').value = '';
+          if (saveConfig()) {
+            renderIdentity();
+            showToast('Logo dikembalikan ke bawaan', 'success');
+          }
+        });
+
+        // Pengaturan Tema Terang & Gelap
+        document.getElementById('btn-theme-light').addEventListener('click', () => {
+          appConfig.appearance.theme = 'light';
+          saveConfig();
+          applyThemeAndColors();
+          showToast('Mode Terang diaktifkan', 'success');
+        });
+
+        document.getElementById('btn-theme-dark').addEventListener('click', () => {
+          appConfig.appearance.theme = 'dark';
+          saveConfig();
+          applyThemeAndColors();
+          showToast('Mode Gelap diaktifkan', 'success');
+        });
+
+        // Pilihan Warna Utama (Swatch & Custom Color Picker)
+        document.querySelectorAll('.swatch-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appConfig.appearance.primaryColor = btn.dataset.color;
+            saveConfig();
+            applyThemeAndColors();
+            showToast('Warna tema utama diperbarui', 'success');
+          });
+        });
+
+        document.getElementById('cfg-custom-color').addEventListener('input', (e) => {
+          appConfig.appearance.primaryColor = e.target.value;
+          saveConfig();
+          applyThemeAndColors();
+        });
+
+        // Simpan Pengaturan Keamanan (dengan Konfirmasi Modal)
+        document.getElementById('security-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newUser = document.getElementById('sec-new-user').value.trim();
+          const oldPass = document.getElementById('sec-old-pass').value;
+          const newPass = document.getElementById('sec-new-pass').value;
+
+          if (!newUser) {
+            showToast('Username tidak boleh kosong', 'error');
+            return;
+          }
+          if (btoa(oldPass) !== appConfig.admin.passwordHash) {
+            showToast('Password saat ini tidak cocok', 'error');
+            return;
+          }
+          if (newPass.length < 6) {
+            showToast('Password baru minimal 6 karakter', 'error');
+            return;
+          }
+
+          showConfirmModal(
+            'Simpan Kredensial Baru?',
+            'Username dan password administrator akan diubah. Pastikan Anda mencatat kredensial baru ini.',
+            () => {
+              appConfig.admin.username = newUser;
+              appConfig.admin.passwordHash = btoa(newPass);
+              if (saveConfig()) {
+                document.getElementById('sec-old-pass').value = '';
+                document.getElementById('sec-new-pass').value = '';
+                showToast('Kredensial administrator berhasil diperbarui', 'success');
+              }
+            }
+          );
+        });
+
+        // Unduh File PWA (manifest.json & service-worker.js)
+        document.getElementById('btn-dl-manifest').addEventListener('click', () => {
+          const content = JSON.stringify(buildManifestObject(), null, 2);
+          downloadTextFile('manifest.json', content, 'application/manifest+json');
+          showToast('File manifest.json berhasil diunduh', 'success');
+        });
+
+        document.getElementById('btn-dl-sw').addEventListener('click', () => {
+          const swCode = `// Service Worker - SDN TELADAN SUPER APP
+const CACHE_NAME = 'sdn-teladan-superapp-v1';
+const ASSETS = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
+`;
+          downloadTextFile('service-worker.js', swCode, 'application/javascript');
+          showToast('File service-worker.js berhasil diunduh', 'success');
+        });
+
+        // Reset Semua Konfigurasi (dengan Konfirmasi Modal)
+        document.getElementById('btn-reset-all').addEventListener('click', () => {
+          showConfirmModal(
+            'Reset Semua Konfigurasi?',
+            'Seluruh URL aplikasi, logo, tema, dan akun admin akan dikembalikan ke pengaturan awal. Tindakan ini tidak dapat dibatalkan.',
+            () => {
+              appConfig = getDefaultConfig();
+              saveConfig();
+              applyThemeAndColors();
+              renderIdentity();
+              renderDashboardCards();
+              populateAdminForms();
+              showToast('Konfigurasi berhasil dikembalikan ke bawaan awal', 'success');
+            },
+            true
+          );
+        });
+
+        // Event Modal Konfirmasi
+        document.getElementById('modal-cancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('modal-confirm').addEventListener('click', () => {
+          const cb = pendingConfirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        });
+        document.getElementById('confirm-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'confirm-modal') closeConfirmModal();
+        });
+      }
+
+      // Jalankan Aplikasi saat DOM siap
+      window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('current-date-text').textContent = formatIndonesianDate(new Date());
+        applyThemeAndColors();
+        renderIdentity();
+        renderDashboardCards();
+        updateAdminAuthUI();
+        bindEvents();
+        initPWA();
+      });
+    })();
+  </script>
+</body>
+</html>
