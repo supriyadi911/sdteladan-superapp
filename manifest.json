@@ -1,16 +1,22 @@
 {
   "name": "SDN TELADAN SUPER APP",
   "short_name": "SDN Teladan",
-  "description": "Satu Pintu Layanan Digital Sekolah",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#0f294a",
+  "background_color": "#0f2557",
+  "theme_color": "#0f2557",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f294a'/%3E%3Cpath d='M96 42L36 72l60 30 60-30-60-30z' fill='%23f59e0b'/%3E%3Cpath d='M54 90v36c0 12 18.9 24 42 24s42-12 42-24V90l-42 21-42-21z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
