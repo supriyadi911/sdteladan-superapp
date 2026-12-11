@@ -10,8 +10,10 @@
   <meta name="apple-mobile-web-app-title" content="SDN Teladan">
   <title>SDN TELADAN SUPER APP</title>
 
-  <!-- Ikon Tab Browser (SVG Inline Data URI) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f294a'/%3E%3Cpath d='M32 14L12 24l20 10 20-10-20-10z' fill='%23f59e0b'/%3E%3Cpath d='M18 30v12c0 4 6.3 8 14 8s14-4 14-8V30l-14 7-14-7z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <!-- Tautan Manifest PWA & Ikon PNG untuk Instalasi Aplikasi -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
 
   <style>
     /* ==========================================================================
@@ -2921,9 +2923,16 @@
             theme_color: appConfig.appearance.primaryColor || '#0f294a',
             icons: [
               {
-                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f294a'/%3E%3Cpath d='M96 42L36 72l60 30 60-30-60-30z' fill='%23f59e0b'/%3E%3Cpath d='M54 90v36c0 12 18.9 24 42 24s42-12 42-24V90l-42 21-42-21z' fill='%23ffffff'/%3E%3C/svg%3E",
+                src: './icon-192.png',
                 sizes: '192x192',
-                type: 'image/svg+xml'
+                type: 'image/png',
+                purpose: 'any'
+              },
+              {
+                src: './icon-512.png',
+                sizes: '512x512',
+                type: 'image/png',
+                purpose: 'any'
               }
             ]
           };
@@ -2933,8 +2942,8 @@
 
         // Unduh service-worker.js (Network-First + Anti-Cache GAS)
         document.getElementById('btn-dl-sw').addEventListener('click', () => {
-          const swCode = `const CACHE_NAME = 'sdn-teladan-superapp-v2';
-const ASSETS = ['./', './index.html', './manifest.json'];
+          const swCode = `const CACHE_NAME = 'sdn-teladan-superapp-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
