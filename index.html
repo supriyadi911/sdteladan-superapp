@@ -624,15 +624,32 @@
       margin: 18px auto;
     }
 
-    .security-notice {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      font-size: 0.78rem;
-      color: var(--text-main);
-      margin-top: 14px;
-      line-height: 1.45;
+    .password-field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-field-wrap .form-control {
+      padding-right: 44px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .admin-topbar {
@@ -1230,16 +1247,18 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="login-password">Password Admin</label>
-            <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required>
+            <div class="password-field-wrap">
+              <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required>
+              <button type="button" class="password-toggle-btn" id="btn-toggle-login-pass" aria-label="Tampilkan atau sembunyikan password" title="Tampilkan Password">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
           </div>
           <button type="submit" class="btn btn-primary btn-block">Masuk ke Pengaturan</button>
         </form>
-
-        <div class="security-notice">
-          <strong>Catatan Keamanan (Versi HTML Murni):</strong><br>
-          Autentikasi ini hanya berfungsi sebagai pengamanan antarmuka lokal (<em>client-side</em>) pada perangkat ini, bukan keamanan server. Jangan menyimpan kata sandi sensitif pada kode frontend untuk penggunaan produksi berskala luas.<br>
-          <span style="display:inline-block;margin-top:6px;opacity:0.9;">Kredensial bawaan awal: <strong>admin</strong> / <strong>teladan2026</strong></span>
-        </div>
       </div>
 
       <!-- 3B. PANEL KONFIGURASI ADMIN (SETELAH LOGIN) -->
@@ -1352,6 +1371,24 @@
 
         <!-- TAB 4: KEAMANAN, RESET & PWA -->
         <div id="tab-security" class="admin-section">
+          <!-- Integrasi Google Spreadsheet (GAS) -->
+          <div class="panel-card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Integrasi Google Spreadsheet (GAS)</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">
+              Hubungkan portal ini dengan Google Apps Script Web App agar perubahan URL dan pengaturan otomatis tersinkronisasi ke seluruh perangkat guru &amp; staf.
+            </p>
+            <div class="form-group">
+              <label class="form-label" for="cfg-gas-url">URL Web App Google Apps Script</label>
+              <input type="url" id="cfg-gas-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+              <div class="form-hint" id="gas-sync-status">Status: Menggunakan penyimpanan lokal (LocalStorage).</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-gas">Simpan &amp; Uji Koneksi</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-pull-gas">Tarik dari Sheet</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-push-gas">Kirim ke Sheet</button>
+            </div>
+          </div>
+
           <div class="panel-card">
             <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Ubah Kredensial Admin</h3>
             <form id="security-form" autocomplete="off">
@@ -1457,6 +1494,7 @@
          1. KONFIGURASI DEFAULT & KONSTANTA
          -------------------------------------------------------------------- */
       const STORAGE_KEY = 'sdn_teladan_superapp_config_v1';
+      const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyL2REKDDxP5fJ3XCAJfBQtRg9Hx0grOZKPT9ShosHZdahQ5qB2E9gOa47PAj6uiwuJvQ/exec';
 
       // SVG Logo Bawaan Sekolah (Ringan & Tajam)
       const DEFAULT_LOGO_SVG = `
@@ -1504,6 +1542,19 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
+        `,
+        eye: `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        `,
+        eyeOff: `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
         `
       };
 
@@ -1523,6 +1574,9 @@
             username: 'admin',
             // Disimpan ter-encode ringan hanya untuk contoh demo lokal tanpa server
             passwordHash: btoa('teladan2026')
+          },
+          sync: {
+            gasUrl: DEFAULT_GAS_URL
           },
           apps: [
             {
@@ -1575,10 +1629,15 @@
           if (!raw) return getDefaultConfig();
           const parsed = JSON.parse(raw);
           const defaults = getDefaultConfig();
+          const loadedSync = Object.assign({}, defaults.sync, parsed.sync || {});
+          if (!loadedSync.gasUrl || !loadedSync.gasUrl.trim()) {
+            loadedSync.gasUrl = DEFAULT_GAS_URL;
+          }
           return {
             identity: Object.assign({}, defaults.identity, parsed.identity || {}),
             appearance: Object.assign({}, defaults.appearance, parsed.appearance || {}),
             admin: Object.assign({}, defaults.admin, parsed.admin || {}),
+            sync: loadedSync,
             apps: Array.isArray(parsed.apps) && parsed.apps.length === 4 ? parsed.apps : defaults.apps
           };
         } catch (err) {
@@ -1587,13 +1646,111 @@
         }
       }
 
-      function saveConfig() {
+      function saveConfig(pushToCloud = true) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+          if (pushToCloud && isValidHttpUrl(appConfig.sync && appConfig.sync.gasUrl)) {
+            syncPushToGAS(false);
+          }
           return true;
         } catch (err) {
           console.error('Gagal menyimpan konfigurasi ke LocalStorage:', err);
           showToast('Gagal menyimpan ke penyimpanan lokal. Pastikan ruang penyimpanan tersedia.', 'error');
+          return false;
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         2B. SINKRONISASI GOOGLE SPREADSHEET (APPS SCRIPT WEB APP)
+         -------------------------------------------------------------------- */
+      function updateGasStatusText(message) {
+        const el = document.getElementById('gas-sync-status');
+        if (el) el.textContent = message;
+      }
+
+      async function syncPullFromGAS(showNotif = false) {
+        const gasUrl = appConfig.sync && appConfig.sync.gasUrl ? appConfig.sync.gasUrl.trim() : '';
+        if (!isValidHttpUrl(gasUrl)) {
+          if (showNotif) showToast('Masukkan URL Web App GAS yang valid terlebih dahulu', 'warning');
+          return false;
+        }
+
+        try {
+          if (showNotif) showLoadingBrief('Mengambil data dari Spreadsheet...');
+          const sep = gasUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${gasUrl}${sep}action=getConfig`, { method: 'GET' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const result = await res.json();
+
+          if (result.status !== 'success' || !result.data) {
+            throw new Error(result.message || 'Format respons tidak valid');
+          }
+
+          const remote = result.data;
+          appConfig.identity = Object.assign({}, appConfig.identity, remote.identity || {});
+          appConfig.appearance = Object.assign({}, appConfig.appearance, remote.appearance || {});
+          appConfig.admin = Object.assign({}, appConfig.admin, remote.admin || {});
+          if (Array.isArray(remote.apps) && remote.apps.length > 0) {
+            appConfig.apps = remote.apps;
+          }
+
+          // Simpan ke LocalStorage tanpa memicu push balik
+          saveConfig(false);
+          applyThemeAndColors();
+          renderIdentity();
+          renderDashboardCards();
+          if (isAdminLoggedIn) populateAdminForms();
+
+          updateGasStatusText(`Status: Terhubung (Sinkron: ${result.timestamp || 'Baru saja'})`);
+          if (showNotif) showToast('Data berhasil disinkronkan dari Google Spreadsheet', 'success');
+          return true;
+        } catch (err) {
+          console.error('Gagal menarik data dari GAS:', err);
+          updateGasStatusText('Status: Gagal terhubung ke Spreadsheet (mode offline/lokal aktif).');
+          if (showNotif) showToast('Gagal terhubung ke Google Spreadsheet. Periksa URL & izin deploy.', 'error');
+          return false;
+        }
+      }
+
+      async function syncPushToGAS(showNotif = true) {
+        const gasUrl = appConfig.sync && appConfig.sync.gasUrl ? appConfig.sync.gasUrl.trim() : '';
+        if (!isValidHttpUrl(gasUrl)) {
+          if (showNotif) showToast('Masukkan URL Web App GAS yang valid terlebih dahulu', 'warning');
+          return false;
+        }
+
+        try {
+          if (showNotif) showLoadingBrief('Menyimpan ke Spreadsheet...');
+          const payload = {
+            action: 'saveConfig',
+            payload: {
+              identity: appConfig.identity,
+              appearance: appConfig.appearance,
+              admin: appConfig.admin,
+              apps: appConfig.apps
+            }
+          };
+
+          // Menggunakan text/plain agar terhindar dari blokir CORS preflight di GAS
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const result = await res.json();
+          if (result.status !== 'success') {
+            throw new Error(result.message || 'Gagal menyimpan ke Spreadsheet');
+          }
+
+          updateGasStatusText(`Status: Tersimpan ke Spreadsheet (${result.timestamp || 'Baru saja'})`);
+          if (showNotif) showToast('Konfigurasi berhasil dikirim ke Google Spreadsheet', 'success');
+          return true;
+        } catch (err) {
+          console.error('Gagal mengirim data ke GAS:', err);
+          updateGasStatusText('Status: Tersimpan lokal, gagal mengirim ke Spreadsheet.');
+          if (showNotif) showToast('Gagal mengirim ke Google Spreadsheet. Periksa URL & akses Web App.', 'error');
           return false;
         }
       }
@@ -1888,6 +2045,17 @@
         document.getElementById('sec-old-pass').value = '';
         document.getElementById('sec-new-pass').value = '';
 
+        // Integrasi GAS
+        const gasInput = document.getElementById('cfg-gas-url');
+        if (gasInput) {
+          gasInput.value = (appConfig.sync && appConfig.sync.gasUrl) ? appConfig.sync.gasUrl : '';
+          updateGasStatusText(
+            isValidHttpUrl(gasInput.value)
+              ? 'Status: URL GAS tersimpan. Siap sinkronisasi.'
+              : 'Status: Menggunakan penyimpanan lokal (LocalStorage).'
+          );
+        }
+
         // 4 Subaplikasi
         const container = document.getElementById('subapps-form-list');
         container.innerHTML = '';
@@ -2086,27 +2254,27 @@
           applyThemeAndColors();
         });
 
-        // Tombol Install PWA
-        document.getElementById('btn-install-pwa').addEventListener('click', async () => {
-          if (!deferredPwaPrompt) return;
-          deferredPwaPrompt.prompt();
-          const result = await deferredPwaPrompt.userChoice;
-          if (result.outcome === 'accepted') {
-            showToast('Aplikasi sedang dipasang ke layar utama', 'success');
-          }
-          deferredPwaPrompt = null;
-          document.getElementById('pwa-install-banner').classList.remove('show');
+        // Toggle Tampilkan / Sembunyikan Password Login Admin
+        const btnToggleLoginPass = document.getElementById('btn-toggle-login-pass');
+        const loginPassInput = document.getElementById('login-password');
+        btnToggleLoginPass.addEventListener('click', () => {
+          const isHidden = loginPassInput.type === 'password';
+          loginPassInput.type = isHidden ? 'text' : 'password';
+          btnToggleLoginPass.innerHTML = isHidden ? ICONS.eyeOff : ICONS.eye;
+          btnToggleLoginPass.title = isHidden ? 'Sembunyikan Password' : 'Tampilkan Password';
         });
 
         // Login Admin
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const user = document.getElementById('login-username').value.trim();
-          const pass = document.getElementById('login-password').value;
+          const pass = loginPassInput.value;
 
           if (user === appConfig.admin.username && btoa(pass) === appConfig.admin.passwordHash) {
             isAdminLoggedIn = true;
-            document.getElementById('login-password').value = '';
+            loginPassInput.value = '';
+            loginPassInput.type = 'password';
+            btnToggleLoginPass.innerHTML = ICONS.eye;
             updateAdminAuthUI();
             showToast('Berhasil masuk sebagai Administrator', 'success');
           } else {
@@ -2257,6 +2425,44 @@
           );
         });
 
+        // Integrasi Google Spreadsheet (GAS)
+        document.getElementById('btn-save-gas').addEventListener('click', async () => {
+          const url = document.getElementById('cfg-gas-url').value.trim();
+          if (!url) {
+            appConfig.sync.gasUrl = DEFAULT_GAS_URL;
+            document.getElementById('cfg-gas-url').value = DEFAULT_GAS_URL;
+            saveConfig(false);
+            updateGasStatusText('Status: Menggunakan URL GAS permanen bawaan aplikasi.');
+            showToast('URL dikembalikan ke endpoint GAS permanen', 'warning');
+            return;
+          }
+          if (!isValidHttpUrl(url)) {
+            showToast('Format URL GAS tidak valid. Harus diawali https://', 'error');
+            return;
+          }
+          appConfig.sync.gasUrl = url;
+          saveConfig(false);
+          await syncPullFromGAS(true);
+        });
+
+        document.getElementById('btn-pull-gas').addEventListener('click', () => {
+          const url = document.getElementById('cfg-gas-url').value.trim();
+          if (url && isValidHttpUrl(url)) {
+            appConfig.sync.gasUrl = url;
+            saveConfig(false);
+          }
+          syncPullFromGAS(true);
+        });
+
+        document.getElementById('btn-push-gas').addEventListener('click', () => {
+          const url = document.getElementById('cfg-gas-url').value.trim();
+          if (url && isValidHttpUrl(url)) {
+            appConfig.sync.gasUrl = url;
+            saveConfig(false);
+          }
+          syncPushToGAS(true);
+        });
+
         // Unduh File PWA (manifest.json & service-worker.js)
         document.getElementById('btn-dl-manifest').addEventListener('click', () => {
           const content = JSON.stringify(buildManifestObject(), null, 2);
@@ -2335,6 +2541,11 @@ self.addEventListener('fetch', (event) => {
         updateAdminAuthUI();
         bindEvents();
         initPWA();
+
+        // Tarik konfigurasi terbaru dari Google Spreadsheet secara otomatis jika sudah terhubung
+        if (appConfig.sync && isValidHttpUrl(appConfig.sync.gasUrl)) {
+          syncPullFromGAS(false);
+        }
       });
     })();
   </script>
