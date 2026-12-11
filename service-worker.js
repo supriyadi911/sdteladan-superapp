@@ -1,12 +1,9 @@
-// Service Worker - SDN TELADAN SUPER APP
-const CACHE_NAME = 'sdn-teladan-superapp-v1';
+const CACHE_NAME = 'sdn-teladan-superapp-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
   self.skipWaiting();
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
 });
 
 self.addEventListener('activate', (event) => {
@@ -20,7 +17,20 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = event.request.url;
+  // Jangan pernah cache permintaan sinkronisasi ke Google Apps Script
+  if (reqUrl.includes('script.google.com') || reqUrl.includes('googleusercontent.com')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+  // Gunakan Network-First agar perangkat selalu mendapat versi aplikasi terbaru saat online
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
