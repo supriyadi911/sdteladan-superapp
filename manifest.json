@@ -4,21 +4,13 @@
   "description": "Satu Pintu Layanan Digital Sekolah",
   "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#f1f5f9",
   "theme_color": "#0f294a",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f294a'/%3E%3Cpath d='M256 104L88 188l168 84 168-84-168-84z' fill='%23f59e0b'/%3E%3Cpath d='M136 240v104c0 34 54 68 120 68s120-34 120-68V240l-120 60-120-60z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f294a'/%3E%3Cpath d='M96 42L36 72l60 30 60-30-60-30z' fill='%23f59e0b'/%3E%3Cpath d='M54 90v36c0 12 18.9 24 42 24s42-12 42-24V90l-42 21-42-21z' fill='%23ffffff'/%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f294a'/%3E%3Cpath d='M256 104L88 188l168 84 168-84-168-84z' fill='%23f59e0b'/%3E%3Cpath d='M136 240v104c0 34 54 68 120 68s120-34 120-68V240l-120 60-120-60z' fill='%23ffffff'/%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }
