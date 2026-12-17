@@ -1232,6 +1232,173 @@
     }
 
     /* ==========================================================================
+       7B. TABEL LOG AKTIVITAS & DETEKSI ANCAMAN (KEAMANAN ADMIN)
+       ========================================================================== */
+    .log-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .log-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .log-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .log-kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .log-kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .log-kpi-card.kpi-high { border-left: 4px solid var(--danger); }
+    .log-kpi-card.kpi-high .log-kpi-value { color: var(--danger); }
+    .log-kpi-card.kpi-medium { border-left: 4px solid var(--warning); }
+    .log-kpi-card.kpi-medium .log-kpi-value { color: var(--accent-dark); }
+    [data-theme="dark"] .log-kpi-card.kpi-medium .log-kpi-value { color: #fbbf24; }
+    .log-kpi-card.kpi-low { border-left: 4px solid var(--success); }
+    .log-kpi-card.kpi-low .log-kpi-value { color: var(--success); }
+
+    .log-filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .log-filter-bar {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .security-log-table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+
+    .security-log-table thead th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 11px 12px;
+      white-space: nowrap;
+      font-size: 0.75rem;
+      letter-spacing: 0.2px;
+    }
+
+    .security-log-table tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    .security-log-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .security-log-table tbody tr:hover {
+      background: var(--primary-soft);
+    }
+
+    .security-log-table tbody tr.row-high-risk {
+      background: rgba(239, 68, 68, 0.06);
+    }
+
+    [data-theme="dark"] .security-log-table tbody tr.row-high-risk {
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .risk-badge,
+    .log-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .risk-badge.high {
+      background: rgba(239, 68, 68, 0.16);
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    [data-theme="dark"] .risk-badge.high { color: #f87171; }
+
+    .risk-badge.medium {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    [data-theme="dark"] .risk-badge.medium { color: #fbbf24; }
+
+    .risk-badge.low {
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    [data-theme="dark"] .risk-badge.low { color: #34d399; }
+
+    .log-status-badge.ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    [data-theme="dark"] .log-status-badge.ok { color: #34d399; }
+
+    .log-status-badge.fail {
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+    }
+
+    [data-theme="dark"] .log-status-badge.fail { color: #f87171; }
+
+    .log-status-badge.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .log-status-badge.warn { color: #fbbf24; }
+
+    /* ==========================================================================
        8. BOTTOM NAVIGATION BAR (MOBILE-FIRST)
        ========================================================================== */
     .bottom-nav {
@@ -1820,6 +1987,7 @@
           <button type="button" class="admin-tab-btn" data-tab="tab-identity" role="tab">Identitas</button>
           <button type="button" class="admin-tab-btn" data-tab="tab-appearance" role="tab">Tampilan &amp; Pratinjau</button>
           <button type="button" class="admin-tab-btn" data-tab="tab-security" role="tab">Keamanan &amp; Data</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-logs" role="tab">Log Aktivitas</button>
         </div>
 
         <!-- TAB 1: PENGATURAN SUBAPLIKASI -->
@@ -2021,6 +2189,84 @@
             <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all">Reset Semua Konfigurasi</button>
           </div>
         </div>
+
+        <!-- TAB 5: LOG AKTIVITAS & DETEKSI ANCAMAN -->
+        <div id="tab-logs" class="admin-section">
+          <!-- Ringkasan KPI Keamanan -->
+          <div class="log-kpi-grid">
+            <div class="log-kpi-card">
+              <div class="log-kpi-label">Total Aktivitas</div>
+              <div class="log-kpi-value" id="log-kpi-total">0</div>
+            </div>
+            <div class="log-kpi-card kpi-high">
+              <div class="log-kpi-label">Risiko Tinggi</div>
+              <div class="log-kpi-value" id="log-kpi-high">0</div>
+            </div>
+            <div class="log-kpi-card kpi-medium">
+              <div class="log-kpi-label">Risiko Sedang</div>
+              <div class="log-kpi-value" id="log-kpi-medium">0</div>
+            </div>
+            <div class="log-kpi-card kpi-low">
+              <div class="log-kpi-label">Risiko Rendah</div>
+              <div class="log-kpi-value" id="log-kpi-low">0</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="subapps-toolbar" style="margin-bottom:12px;">
+              <div>
+                <h3 style="font-size:1rem;font-weight:700;">Log Aktivitas &amp; Deteksi Penyusupan</h3>
+                <p style="font-size:0.77rem;color:var(--text-muted);">
+                  Memantau percobaan login gagal berulang (<em>brute force</em>), perubahan sensitif, perangkat, dan lokasi akses.
+                </p>
+              </div>
+              <div class="btn-row" style="margin-top:0;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-refresh-logs">Tarik Log Sheet</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-export-logs-csv">Unduh CSV</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-clear-logs">Bersihkan Lokal</button>
+              </div>
+            </div>
+
+            <!-- Filter & Pencarian Log -->
+            <div class="log-filter-bar">
+              <input type="search" id="log-search-input" class="form-control" placeholder="Cari pengguna, aksi, perangkat, lokasi, atau keterangan...">
+              <select id="log-risk-filter" class="form-control" aria-label="Filter Tingkat Risiko">
+                <option value="ALL">Semua Tingkat Risiko</option>
+                <option value="Tinggi">Risiko Tinggi (Curiga)</option>
+                <option value="Sedang">Risiko Sedang</option>
+                <option value="Rendah">Risiko Rendah (Aman)</option>
+              </select>
+            </div>
+
+            <!-- Tabel Lengkap 8 Kolom -->
+            <div class="table-scroll-wrap">
+              <table class="security-log-table" aria-label="Tabel Log Aktivitas Keamanan">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Tingkat Risiko</th>
+                    <th>Pengguna</th>
+                    <th>Perangkat</th>
+                    <th>Lokasi Device</th>
+                    <th>Aksi</th>
+                    <th>Status</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="security-logs-tbody">
+                  <tr>
+                    <td colspan="8" style="text-align:center;color:var(--text-muted);padding:20px;">
+                      Belum ada catatan log aktivitas.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="form-hint" style="margin-top:8px;">
+              Geser tabel ke kanan/kiri pada layar handphone untuk melihat seluruh 8 kolom. Log penting otomatis dikirim ke sheet <code>Log_Perubahan</code> di Google Spreadsheet.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2106,6 +2352,8 @@
          1. KONFIGURASI DEFAULT & KONSTANTA
          -------------------------------------------------------------------- */
       const STORAGE_KEY = 'sdn_teladan_superapp_config_v1';
+      const LOGS_STORAGE_KEY = 'sdn_teladan_superapp_logs_v1';
+      const FAILED_LOGIN_KEY = 'sdn_teladan_failed_logins_v1';
       const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyL2REKDDxP5fJ3XCAJfBQtRg9Hx0grOZKPT9ShosHZdahQ5qB2E9gOa47PAj6uiwuJvQ/exec';
       const ADMIN_WA_NUMBER = '6282371962881';
 
@@ -2376,12 +2624,278 @@
          2. STATE APLIKASI & LOCALSTORAGE HELPER
          -------------------------------------------------------------------- */
       let appConfig = loadConfig();
+      let activityLogs = loadLocalLogs();
       let isAdminLoggedIn = false;
       let deferredPwaPrompt = null;
       let pendingConfirmCallback = null;
       let isSyncingGas = false;
       let lastSyncTime = 0;
       let selectedNewAppIcon = 'school';
+      let cachedDeviceLocation = getFallbackDeviceLocation();
+
+      function loadLocalLogs() {
+        try {
+          const raw = localStorage.getItem(LOGS_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveLocalLogs() {
+        try {
+          if (activityLogs.length > 200) {
+            activityLogs = activityLogs.slice(0, 200);
+          }
+          localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(activityLogs));
+        } catch (err) {
+          console.error('Gagal menyimpan log lokal:', err);
+        }
+      }
+
+      function getFallbackDeviceLocation() {
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jakarta';
+          const lang = navigator.language || 'id-ID';
+          return `Zona ${tz} (${lang})`;
+        } catch (_) {
+          return 'Asia/Jakarta (Lokal)';
+        }
+      }
+
+      function initDeviceLocation() {
+        // Ambil perkiraan lokasi berbasis IP publik secara ringan di latar belakang (fallback otomatis ke zona waktu)
+        fetch('https://ipwho.is/?fields=success,ip,city,region,country', { cache: 'no-store' })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((info) => {
+            if (info && info.success) {
+              const locParts = [info.city, info.region, info.country].filter(Boolean).join(', ');
+              cachedDeviceLocation = locParts ? `${locParts} (IP: ${info.ip})` : `IP: ${info.ip}`;
+            }
+          })
+          .catch(() => {
+            // Tetap gunakan fallback zona waktu jika offline atau diblokir
+          });
+      }
+
+      function getDeviceInfoSummary() {
+        const ua = navigator.userAgent || '';
+        let os = 'OS Lainnya';
+        if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+        else if (/Windows/i.test(ua)) os = 'Windows';
+        else if (/Mac OS X|Macintosh/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        let browser = 'Browser';
+        if (/Edg\//i.test(ua)) browser = 'Edge';
+        else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+        else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Chrome';
+        else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+        else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+
+        const deviceType = /Mobile|Android|iPhone/i.test(ua)
+          ? 'HP'
+          : (/iPad|Tablet/i.test(ua) ? 'Tablet' : 'Desktop');
+        const screenRes = `${window.screen.width}x${window.screen.height}`;
+        return `${deviceType} • ${os} / ${browser} (${screenRes})`;
+      }
+
+      function formatLogTimestamp(dateObj) {
+        const d = dateObj || new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function getFailedLoginCount() {
+        try {
+          return parseInt(localStorage.getItem(FAILED_LOGIN_KEY) || '0', 10) || 0;
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      function setFailedLoginCount(count) {
+        try {
+          localStorage.setItem(FAILED_LOGIN_KEY, String(count));
+        } catch (_) {
+          // Abaikan jika penyimpanan terbatas
+        }
+      }
+
+      function recordActivityLog({ risk = 'Rendah', user = 'Pengunjung', action = 'AKTIVITAS', status = 'Berhasil', note = '', syncRemote = true }) {
+        const entry = {
+          time: formatLogTimestamp(new Date()),
+          risk,
+          user: String(user || 'Anonim'),
+          device: getDeviceInfoSummary(),
+          location: cachedDeviceLocation || getFallbackDeviceLocation(),
+          action: String(action || 'AKTIVITAS'),
+          status: String(status || 'Berhasil'),
+          note: String(note || '-')
+        };
+
+        activityLogs.unshift(entry);
+        saveLocalLogs();
+        if (isAdminLoggedIn) {
+          renderActivityLogs();
+        }
+
+        if (syncRemote && appConfig.sync && isValidHttpUrl(appConfig.sync.gasUrl)) {
+          pushLogToGAS(entry);
+        }
+      }
+
+      async function pushLogToGAS(entry) {
+        const gasUrl = appConfig.sync && appConfig.sync.gasUrl ? appConfig.sync.gasUrl.trim() : '';
+        if (!isValidHttpUrl(gasUrl)) return;
+        try {
+          await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'addLog',
+              log: entry
+            })
+          });
+        } catch (_) {
+          // Tetap tersimpan aman di log lokal jika sedang offline
+        }
+      }
+
+      async function fetchLogsFromGAS(showNotif = true) {
+        const gasUrl = appConfig.sync && appConfig.sync.gasUrl ? appConfig.sync.gasUrl.trim() : '';
+        if (!isValidHttpUrl(gasUrl)) {
+          if (showNotif) showToast('URL Web App GAS belum diatur', 'warning');
+          return false;
+        }
+        if (showNotif) setLoadingState(true, 'Menarik log aktivitas dari Spreadsheet...');
+        try {
+          const sep = gasUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${gasUrl}${sep}action=getLogs&_t=${Date.now()}`, {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const result = await res.json();
+          if (result.status !== 'success' || !Array.isArray(result.logs)) {
+            throw new Error(result.message || 'Endpoint getLogs belum tersedia di GAS');
+          }
+
+          // Gabungkan log dari Spreadsheet dengan log lokal tanpa duplikasi
+          const mergedMap = new Map();
+          result.logs.concat(activityLogs).forEach((item) => {
+            const key = `${item.time}|${item.user}|${item.action}|${item.note}`;
+            if (!mergedMap.has(key)) mergedMap.set(key, item);
+          });
+
+          activityLogs = Array.from(mergedMap.values()).sort((a, b) =>
+            String(b.time || '').localeCompare(String(a.time || ''))
+          );
+          saveLocalLogs();
+          renderActivityLogs();
+          if (showNotif) showToast(`Log aktivitas diperbarui (${activityLogs.length} catatan)`, 'success');
+          return true;
+        } catch (err) {
+          console.error('Gagal menarik log dari GAS:', err);
+          if (showNotif) showToast('Menampilkan log lokal. Perbarui deploy Code.gs untuk sinkronisasi penuh log.', 'warning');
+          return false;
+        } finally {
+          if (showNotif) setLoadingState(false);
+        }
+      }
+
+      function renderActivityLogs() {
+        const tbody = document.getElementById('security-logs-tbody');
+        if (!tbody) return;
+
+        // Perbarui 4 KPI Risiko
+        let countHigh = 0;
+        let countMedium = 0;
+        let countLow = 0;
+        activityLogs.forEach((log) => {
+          const r = String(log.risk || '').toLowerCase();
+          if (r === 'tinggi') countHigh++;
+          else if (r === 'sedang') countMedium++;
+          else countLow++;
+        });
+
+        const elTotal = document.getElementById('log-kpi-total');
+        const elHigh = document.getElementById('log-kpi-high');
+        const elMed = document.getElementById('log-kpi-medium');
+        const elLow = document.getElementById('log-kpi-low');
+        if (elTotal) elTotal.textContent = activityLogs.length;
+        if (elHigh) elHigh.textContent = countHigh;
+        if (elMed) elMed.textContent = countMedium;
+        if (elLow) elLow.textContent = countLow;
+
+        // Filter pencarian & tingkat risiko
+        const searchVal = (document.getElementById('log-search-input')?.value || '').trim().toLowerCase();
+        const riskFilter = document.getElementById('log-risk-filter')?.value || 'ALL';
+
+        const filtered = activityLogs.filter((log) => {
+          if (riskFilter !== 'ALL' && String(log.risk || '').toLowerCase() !== riskFilter.toLowerCase()) {
+            return false;
+          }
+          if (searchVal) {
+            const haystack = `${log.time} ${log.risk} ${log.user} ${log.device} ${log.location} ${log.action} ${log.status} ${log.note}`.toLowerCase();
+            if (!haystack.includes(searchVal)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" style="text-align:center;color:var(--text-muted);padding:20px;">
+                Tidak ada catatan log aktivitas yang sesuai filter.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((log) => {
+          const riskLower = String(log.risk || 'Rendah').toLowerCase();
+          const riskClass = riskLower === 'tinggi' ? 'high' : (riskLower === 'sedang' ? 'medium' : 'low');
+          const rowClass = riskLower === 'tinggi' ? 'row-high-risk' : '';
+
+          const statusLower = String(log.status || '').toLowerCase();
+          const statusClass = (statusLower.includes('ditolak') || statusLower.includes('gagal') || statusLower.includes('curiga'))
+            ? 'fail'
+            : (statusLower.includes('peringatan') ? 'warn' : 'ok');
+
+          return `
+            <tr class="${rowClass}">
+              <td style="white-space:nowrap;font-family:monospace;font-size:0.74rem;">${escapeHtml(log.time)}</td>
+              <td><span class="risk-badge ${riskClass}">${escapeHtml(log.risk || 'Rendah')}</span></td>
+              <td style="font-weight:600;white-space:nowrap;">${escapeHtml(log.user)}</td>
+              <td style="min-width:150px;">${escapeHtml(log.device)}</td>
+              <td style="min-width:140px;">${escapeHtml(log.location)}</td>
+              <td style="white-space:nowrap;font-weight:700;font-size:0.73rem;">${escapeHtml(log.action)}</td>
+              <td><span class="log-status-badge ${statusClass}">${escapeHtml(log.status)}</span></td>
+              <td style="min-width:200px;">${escapeHtml(log.note)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function exportActivityLogsCsv() {
+        if (activityLogs.length === 0) {
+          showToast('Belum ada data log aktivitas untuk diekspor', 'warning');
+          return;
+        }
+        const headers = ['Waktu', 'Tingkat Risiko', 'Pengguna', 'Perangkat', 'Lokasi Device', 'Aksi', 'Status', 'Keterangan'];
+        const csvEscape = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+        const rows = [headers.map(csvEscape).join(',')];
+        activityLogs.forEach((l) => {
+          rows.push([l.time, l.risk, l.user, l.device, l.location, l.action, l.status, l.note].map(csvEscape).join(','));
+        });
+        downloadTextFile(`Log_Aktivitas_Keamanan_${formatLogTimestamp(new Date()).slice(0, 10)}.csv`, '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
+        showToast('File CSV Log Aktivitas berhasil diunduh', 'success');
+      }
 
       function loadConfig() {
         const defaults = getDefaultConfig();
@@ -3034,6 +3548,13 @@
             if (saveConfig(true)) {
               renderDashboardCards();
               populateAdminForms();
+              recordActivityLog({
+                risk: 'Sedang',
+                user: appConfig.admin.username,
+                action: 'UBAH_SUBAPLIKASI',
+                status: 'Berhasil',
+                note: `Memperbarui layanan "${newName}" (${newUrl || 'URL kosong'}).`
+              });
               showToast(`Pengaturan "${newName}" berhasil disimpan`, 'success');
             }
           });
@@ -3062,6 +3583,13 @@
                 if (saveConfig(true)) {
                   renderDashboardCards();
                   populateAdminForms();
+                  recordActivityLog({
+                    risk: 'Sedang',
+                    user: appConfig.admin.username,
+                    action: 'HAPUS_SUBAPLIKASI',
+                    status: 'Berhasil',
+                    note: `Menghapus subaplikasi "${app.name}" dari beranda.`
+                  });
                   showToast(`Layanan "${app.name}" berhasil dihapus`, 'success');
                 }
               }
@@ -3070,6 +3598,7 @@
         });
 
         updateLivePreview();
+        renderActivityLogs();
       }
 
       /* --------------------------------------------------------------------
@@ -3649,12 +4178,32 @@
 
           if (user === appConfig.admin.username && btoa(pass) === appConfig.admin.passwordHash) {
             isAdminLoggedIn = true;
+            setFailedLoginCount(0);
             document.getElementById('login-password').value = '';
             passInput.type = 'password';
             togglePassBtn.innerHTML = ICONS.eye;
+            recordActivityLog({
+              risk: 'Rendah',
+              user: user,
+              action: 'LOGIN_ADMIN',
+              status: 'Berhasil',
+              note: 'Administrator berhasil masuk ke panel pengaturan.'
+            });
             updateAdminAuthUI();
             showToast('Login berhasil. Selamat datang, Administrator!', 'success');
           } else {
+            const failCount = getFailedLoginCount() + 1;
+            setFailedLoginCount(failCount);
+            const isBruteForce = failCount >= 3;
+            recordActivityLog({
+              risk: isBruteForce ? 'Tinggi' : 'Sedang',
+              user: user || '(kosong)',
+              action: isBruteForce ? 'DETEKSI_BRUTE_FORCE' : 'LOGIN_GAGAL',
+              status: isBruteForce ? 'Ditolak (Curiga)' : 'Ditolak',
+              note: isBruteForce
+                ? `Percobaan login gagal berulang (${failCount}x). Terindikasi percobaan penyusupan / hacker!`
+                : `Username atau password admin salah (percobaan gagal ke-${failCount}).`
+            });
             showToast('Username atau password admin salah', 'error');
           }
         });
@@ -3666,6 +4215,13 @@
             timeStyle: 'short'
           });
           const typedUser = document.getElementById('login-username').value.trim() || '(belum diisi)';
+          recordActivityLog({
+            risk: 'Sedang',
+            user: typedUser,
+            action: 'LUPA_PASSWORD_WA',
+            status: 'Peringatan',
+            note: 'Mengklik permintaan bantuan reset password admin melalui WhatsApp.'
+          });
           const message =
             `Halo Administrator,\n\n` +
             `Saya mengalami kendala lupa password login Administrator pada aplikasi *${appConfig.identity.appName}*.\n\n` +
@@ -3685,9 +4241,53 @@
             'Logout Administrator',
             'Apakah Anda yakin ingin keluar dari sesi pengaturan administrator?',
             () => {
+              recordActivityLog({
+                risk: 'Rendah',
+                user: appConfig.admin.username,
+                action: 'LOGOUT_ADMIN',
+                status: 'Berhasil',
+                note: 'Administrator keluar dari sesi pengaturan.'
+              });
               isAdminLoggedIn = false;
               updateAdminAuthUI();
               showToast('Anda telah keluar dari sesi administrator', 'success');
+            }
+          );
+        });
+
+        // Navigasi Tab di Panel Admin
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.tab;
+            document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+              b.classList.toggle('active', b === btn);
+            });
+            document.querySelectorAll('.admin-section').forEach((sec) => {
+              sec.classList.toggle('active', sec.id === targetId);
+            });
+            if (targetId === 'tab-appearance') {
+              updateLivePreview();
+            } else if (targetId === 'tab-logs') {
+              renderActivityLogs();
+              fetchLogsFromGAS(false);
+            }
+          });
+        });
+
+        // Filter, Pencarian, Tarik Sheet, Ekspor & Hapus Log Aktivitas
+        document.getElementById('log-search-input').addEventListener('input', renderActivityLogs);
+        document.getElementById('log-risk-filter').addEventListener('change', renderActivityLogs);
+        document.getElementById('btn-refresh-logs').addEventListener('click', () => fetchLogsFromGAS(true));
+        document.getElementById('btn-export-logs-csv').addEventListener('click', exportActivityLogsCsv);
+        document.getElementById('btn-clear-logs').addEventListener('click', () => {
+          showConfirmModal(
+            'Bersihkan Log Lokal',
+            'Seluruh catatan log aktivitas yang tersimpan di browser perangkat ini akan dihapus (log di Google Spreadsheet tetap aman). Lanjutkan?',
+            () => {
+              activityLogs = [];
+              saveLocalLogs();
+              renderActivityLogs();
+              showToast('Log aktivitas lokal berhasil dibersihkan', 'success');
             }
           );
         });
@@ -3786,6 +4386,13 @@
             populateAdminForms();
             resetAddAppForm();
             addAppPanel.classList.remove('open');
+            recordActivityLog({
+              risk: 'Sedang',
+              user: appConfig.admin.username,
+              action: 'TAMBAH_SUBAPLIKASI',
+              status: 'Berhasil',
+              note: `Menambahkan aplikasi baru "${name}" (${url}).`
+            });
             showToast(`Aplikasi "${name}" berhasil ditambahkan ke Beranda`, 'success');
           }
         });
@@ -3799,6 +4406,13 @@
 
           if (saveConfig(true)) {
             renderIdentity();
+            recordActivityLog({
+              risk: 'Rendah',
+              user: appConfig.admin.username,
+              action: 'UBAH_IDENTITAS',
+              status: 'Berhasil',
+              note: `Identitas portal diperbarui (${appConfig.identity.appName}).`
+            });
             showToast('Identitas aplikasi berhasil diperbarui', 'success');
           }
         });
@@ -3912,6 +4526,13 @@
               saveConfig(true);
               document.getElementById('sec-old-pass').value = '';
               document.getElementById('sec-new-pass').value = '';
+              recordActivityLog({
+                risk: 'Tinggi',
+                user: newUser,
+                action: 'UBAH_KREDENSIAL_ADMIN',
+                status: 'Berhasil',
+                note: 'Username dan/atau password administrator telah diubah.'
+              });
               showToast('Username dan password admin berhasil diperbarui', 'success');
             }
           );
@@ -3995,6 +4616,7 @@ self.addEventListener('fetch', (event) => {
             'Reset Semua Konfigurasi',
             'Seluruh pengaturan lokal (identitas, URL aplikasi, tema, dan kredensial) akan dikembalikan ke bawaan. Lanjutkan?',
             () => {
+              const currentAdmin = appConfig.admin.username;
               localStorage.removeItem(STORAGE_KEY);
               appConfig = getDefaultConfig();
               saveConfig(false);
@@ -4002,6 +4624,13 @@ self.addEventListener('fetch', (event) => {
               renderIdentity();
               renderDashboardCards();
               populateAdminForms();
+              recordActivityLog({
+                risk: 'Tinggi',
+                user: currentAdmin,
+                action: 'RESET_KONFIGURASI',
+                status: 'Peringatan',
+                note: 'Seluruh konfigurasi portal direset ke pengaturan bawaan.'
+              });
               showToast('Seluruh konfigurasi berhasil direset ke bawaan', 'success');
             }
           );
@@ -4036,6 +4665,7 @@ self.addEventListener('fetch', (event) => {
 
       window.addEventListener('DOMContentLoaded', () => {
         document.getElementById('current-date-text').textContent = formatIndonesianDate(new Date());
+        initDeviceLocation();
         applyThemeAndColors();
         renderIdentity();
         renderDashboardCards();
