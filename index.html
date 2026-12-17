@@ -618,6 +618,87 @@
       border: 1px solid var(--border-color);
     }
 
+    /* Daftar Unduh Panduan Pengguna (PDF) */
+    .guide-download-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .guide-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .guide-item:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-item-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .guide-pdf-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .guide-pdf-badge {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+    }
+
+    .guide-item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .guide-item-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .guide-dl-btn {
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .guide-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .guide-dl-btn {
+        width: auto;
+        flex-shrink: 0;
+      }
+    }
+
     /* ==========================================================================
        7. HALAMAN PENGATURAN ADMIN (LOGIN & PANEL KONFIGURASI)
        ========================================================================== */
@@ -940,6 +1021,147 @@
       padding-bottom: 12px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border-color);
+    }
+
+    .subapps-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .add-app-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .add-app-card.open {
+      display: block;
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    .subapp-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .subapp-mini-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .subapp-mini-icon {
+      color: #93c5fd;
+    }
+
+    .subapp-mini-icon.accent-gold {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-dark);
+    }
+
+    [data-theme="dark"] .subapp-mini-icon.accent-gold {
+      color: #fbbf24;
+    }
+
+    .subapp-mini-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .icon-picker-trigger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+    }
+
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .icon-picker-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .icon-picker-collapse {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .icon-picker-collapse.open {
+      display: block;
+      animation: fadeSlideUp 0.18s ease;
+    }
+
+    .icon-option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.15;
+      transition: all var(--transition);
+    }
+
+    .icon-option-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .icon-option-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    [data-theme="dark"] .icon-option-btn:hover {
+      color: #93c5fd;
+    }
+
+    .icon-option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(30, 75, 133, 0.18);
+    }
+
+    [data-theme="dark"] .icon-option-btn.selected {
+      border-color: #60a5fa;
+      color: #93c5fd;
     }
 
     /* Color Swatches */
@@ -1493,10 +1715,46 @@
       </div>
 
       <div class="panel-card">
-        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:6px;">Informasi Teknis</h3>
-        <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
-          Aplikasi ini berperan murni sebagai portal tautan menuju masing-masing sistem informasi sekolah yang sudah tersedia. Seluruh konfigurasi URL, identitas, dan preferensi tema disimpan secara lokal pada browser perangkat ini menggunakan <strong>LocalStorage</strong>.
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:4px;">Panduan Pengguna</h3>
+        <p style="font-size:0.8rem;color:var(--text-muted);">
+          Unduh buku petunjuk operasional resmi dalam format PDF untuk panduan penggunaan layanan digital sekolah:
         </p>
+        <div class="guide-download-list">
+          <div class="guide-item">
+            <div class="guide-item-info">
+              <div class="guide-pdf-badge" aria-hidden="true">PDF</div>
+              <div style="min-width:0;">
+                <div class="guide-item-title">Panduan Penggunaan Aplikasi Jurnal KAIH</div>
+                <div class="guide-item-desc">Panduan lengkap Jurnal 7 Kebiasaan Anak Indonesia Hebat untuk Siswa/Orang Tua, Guru/Wali Kelas, dan Admin Sekolah.</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm guide-dl-btn" id="btn-dl-guide-kaih">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh PDF</span>
+            </button>
+          </div>
+          <div class="guide-item">
+            <div class="guide-item-info">
+              <div class="guide-pdf-badge" aria-hidden="true">PDF</div>
+              <div style="min-width:0;">
+                <div class="guide-item-title">Panduan Penggunaan Aplikasi Manajemen Sekolah</div>
+                <div class="guide-item-desc">Panduan operasional Absensi Harian, Rekap Massal, Surat Izin Digital, Arsip, Surat Resmi, DUK &amp; Backup Drive.</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm guide-dl-btn" id="btn-dl-guide-manajemen">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh PDF</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1525,7 +1783,7 @@
             <label class="form-label" for="login-password">Password Admin</label>
             <div class="password-field-wrap">
               <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required>
-              <button type="button" class="password-toggle-btn" id="btn-toggle-login-pass" aria-label="Tampilkan atau sembunyikan password" title="Tampilkan Password">
+              <button type="button" class="password-toggle-btn" id="btn-toggle-login-pass" aria-label="Tampilkan Password" title="Tampilkan Password">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
@@ -1550,29 +1808,73 @@
       <div id="admin-dashboard-panel" style="display:none;">
         <div class="admin-topbar">
           <div>
-            <h2 style="font-size:1.18rem;font-weight:800;">Pengaturan Administrator</h2>
-            <p style="font-size:0.8rem;color:var(--text-muted);">Kelola identitas, tautan 4 subaplikasi, tampilan, dan keamanan.</p>
+            <h2 style="font-size:1.15rem;font-weight:800;">Pengaturan Administrator</h2>
+            <p style="font-size:0.78rem;color:var(--text-muted);">Kelola tautan layanan, identitas sekolah, tampilan, dan sinkronisasi.</p>
           </div>
-          <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <polyline points="16 17 21 12 16 7"></polyline>
-              <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
-            Logout
-          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout">Logout</button>
         </div>
 
-        <!-- Tab Navigasi Admin -->
+        <!-- Tab Navigasi Pengaturan Admin -->
         <div class="admin-tabs" role="tablist">
-          <button type="button" class="admin-tab-btn active" data-tab="tab-apps">4 Subaplikasi</button>
-          <button type="button" class="admin-tab-btn" data-tab="tab-identity">Identitas</button>
-          <button type="button" class="admin-tab-btn" data-tab="tab-appearance">Tampilan &amp; Pratinjau</button>
-          <button type="button" class="admin-tab-btn" data-tab="tab-security">Keamanan &amp; Data</button>
+          <button type="button" class="admin-tab-btn active" data-tab="tab-apps" role="tab">Kelola Subaplikasi</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-identity" role="tab">Identitas</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-appearance" role="tab">Tampilan &amp; Pratinjau</button>
+          <button type="button" class="admin-tab-btn" data-tab="tab-security" role="tab">Keamanan &amp; Data</button>
         </div>
 
-        <!-- TAB 1: PENGATURAN 4 SUBAPLIKASI -->
+        <!-- TAB 1: PENGATURAN SUBAPLIKASI -->
         <div id="tab-apps" class="admin-section active">
+          <div class="subapps-toolbar">
+            <div>
+              <div style="font-size:0.95rem;font-weight:700;">Daftar Subaplikasi Beranda</div>
+              <div style="font-size:0.76rem;color:var(--text-muted);">Atur tautan, ikon, status, atau tambahkan aplikasi baru.</div>
+            </div>
+            <button type="button" class="btn btn-accent btn-sm" id="btn-toggle-add-app">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Tambah Aplikasi</span>
+            </button>
+          </div>
+
+          <!-- Formulir Tambah Subaplikasi Baru -->
+          <div id="add-app-panel" class="add-app-card">
+            <div class="subapp-config-head">
+              <div>
+                <div style="font-weight:800;font-size:0.95rem;">Tambah Aplikasi Baru</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Aplikasi baru akan langsung tampil pada halaman Beranda.</div>
+              </div>
+              <label class="switch-wrap" title="Aktifkan aplikasi di beranda">
+                <input type="checkbox" class="switch-input" id="new-app-active" checked>
+                <span style="font-size:0.76rem;font-weight:600;" id="new-app-active-label">Aktif</span>
+              </label>
+            </div>
+            <form id="add-app-form" autocomplete="off">
+              <div class="form-group">
+                <label class="form-label" for="new-app-name">Nama Aplikasi</label>
+                <input type="text" id="new-app-name" class="form-control" placeholder="Contoh: E-Rapor SDN Teladan" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-app-desc">Deskripsi Singkat</label>
+                <input type="text" id="new-app-desc" class="form-control" placeholder="Contoh: Portal Penilaian & Rapor Digital Siswa" maxlength="90">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-app-url">URL Aplikasi (https://...)</label>
+                <input type="url" id="new-app-url" class="form-control" placeholder="https://contoh-aplikasi.sekolah.sch.id" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pilih Ikon Aplikasi (20 Gaya Ikon)</label>
+                <div class="icon-picker-grid" id="new-app-icon-picker"></div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary btn-sm">Simpan &amp; Tampilkan di Beranda</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-test-new-app-url">Uji Coba URL</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-add-app">Batal</button>
+              </div>
+            </form>
+          </div>
+
           <div id="subapps-form-list"></div>
         </div>
 
@@ -1866,6 +2168,153 @@
         `
       };
 
+      // Katalog 20 Gaya Ikon SVG untuk Subaplikasi Sekolah
+      const APP_ICON_CATALOG = [
+        {
+          key: 'school',
+          label: 'Sekolah',
+          gold: false,
+          svg: ICONS.school
+        },
+        {
+          key: 'journal',
+          label: 'Jurnal',
+          gold: true,
+          svg: ICONS.journal
+        },
+        {
+          key: 'book',
+          label: 'Perpustakaan',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`
+        },
+        {
+          key: 'graduation',
+          label: 'Akademik',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>`
+        },
+        {
+          key: 'calendar',
+          label: 'Jadwal',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`
+        },
+        {
+          key: 'users',
+          label: 'Siswa & Guru',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`
+        },
+        {
+          key: 'attendance',
+          label: 'Absensi',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`
+        },
+        {
+          key: 'chart',
+          label: 'Statistik',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>`
+        },
+        {
+          key: 'trophy',
+          label: 'Prestasi',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>`
+        },
+        {
+          key: 'laptop',
+          label: 'E-Learning',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>`
+        },
+        {
+          key: 'mail',
+          label: 'Surat Digital',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`
+        },
+        {
+          key: 'folder',
+          label: 'Arsip',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`
+        },
+        {
+          key: 'globe',
+          label: 'Website',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+        },
+        {
+          key: 'megaphone',
+          label: 'Pengumuman',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>`
+        },
+        {
+          key: 'wallet',
+          label: 'Keuangan',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"></path><circle cx="16.5" cy="14" r="1.5"></circle></svg>`
+        },
+        {
+          key: 'camera',
+          label: 'Galeri',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>`
+        },
+        {
+          key: 'shield',
+          label: 'Tata Tertib',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>`
+        },
+        {
+          key: 'heart',
+          label: 'UKS / Karakter',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`
+        },
+        {
+          key: 'star',
+          label: 'Ekskul',
+          gold: true,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`
+        },
+        {
+          key: 'grid',
+          label: 'Layanan',
+          gold: false,
+          svg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>`
+        }
+      ];
+
+      function getAppIconMeta(iconKey) {
+        return APP_ICON_CATALOG.find((item) => item.key === iconKey) || APP_ICON_CATALOG[0];
+      }
+
+      function renderIconPicker(containerEl, selectedKey, onSelect) {
+        if (!containerEl) return;
+        containerEl.innerHTML = '';
+        APP_ICON_CATALOG.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'icon-option-btn' + (item.key === selectedKey ? ' selected' : '');
+          btn.dataset.iconKey = item.key;
+          btn.innerHTML = `${item.svg}<span>${escapeHtml(item.label)}</span>`;
+          btn.addEventListener('click', () => {
+            containerEl.querySelectorAll('.icon-option-btn').forEach((b) => {
+              b.classList.toggle('selected', b === btn);
+            });
+            if (typeof onSelect === 'function') onSelect(item.key);
+          });
+          containerEl.appendChild(btn);
+        });
+      }
+
       function getDefaultConfig() {
         return {
           identity: {
@@ -1932,6 +2381,7 @@
       let pendingConfirmCallback = null;
       let isSyncingGas = false;
       let lastSyncTime = 0;
+      let selectedNewAppIcon = 'school';
 
       function loadConfig() {
         const defaults = getDefaultConfig();
@@ -2326,8 +2776,9 @@
           card.setAttribute('role', 'button');
           card.setAttribute('tabindex', '0');
 
-          const iconSvg = app.icon === 'journal' ? ICONS.journal : ICONS.school;
-          const iconAccentClass = app.icon === 'journal' ? 'accent-gold' : '';
+          const iconMeta = getAppIconMeta(app.icon);
+          const iconSvg = iconMeta.svg;
+          const iconAccentClass = iconMeta.gold ? 'accent-gold' : '';
 
           card.innerHTML = `
             <div>
@@ -2400,32 +2851,35 @@
         const primaryLight = lightenHexColor(primary, 14);
         const gradient = `linear-gradient(135deg, ${primary} 0%, ${primaryLight} 100%)`;
 
-        const prevHeader = document.getElementById('preview-header-bg');
-        const prevWelcome = document.getElementById('preview-welcome-bg');
-        const prevLogo = document.getElementById('preview-logo-box');
-        const prevTitle = document.getElementById('preview-title');
-        const prevSubtitle = document.getElementById('preview-subtitle');
-        const prevDesc = document.getElementById('preview-desc');
-        const prevGrid = document.getElementById('preview-cards-grid');
+        const previewHeader = document.getElementById('preview-header-bg');
+        const previewWelcome = document.getElementById('preview-welcome-bg');
+        const previewLogo = document.getElementById('preview-logo-box');
+        const previewTitle = document.getElementById('preview-title');
+        const previewSubtitle = document.getElementById('preview-subtitle');
+        const previewDesc = document.getElementById('preview-desc');
+        const previewGrid = document.getElementById('preview-cards-grid');
 
-        if (prevHeader) prevHeader.style.background = gradient;
-        if (prevWelcome) prevWelcome.style.background = gradient;
-        if (prevLogo) prevLogo.innerHTML = renderLogoHtml();
-        if (prevTitle) prevTitle.textContent = appConfig.identity.appName;
-        if (prevSubtitle) prevSubtitle.textContent = appConfig.identity.schoolName;
-        if (prevDesc) prevDesc.textContent = appConfig.identity.description;
+        if (previewHeader) previewHeader.style.background = gradient;
+        if (previewWelcome) previewWelcome.style.background = gradient;
+        if (previewLogo) previewLogo.innerHTML = renderLogoHtml();
+        if (previewTitle) previewTitle.textContent = appConfig.identity.appName;
+        if (previewSubtitle) previewSubtitle.textContent = appConfig.identity.schoolName;
+        if (previewDesc) previewDesc.textContent = appConfig.identity.description;
 
-        if (prevGrid) {
-          prevGrid.innerHTML = appConfig.apps.map((app) => `
-            <div class="preview-mini-card" style="opacity:${app.active ? '1' : '0.45'}">
-              ${escapeHtml(app.name)}
-            </div>
-          `).join('');
+        if (previewGrid) {
+          previewGrid.innerHTML = '';
+          appConfig.apps.forEach((app) => {
+            const mini = document.createElement('div');
+            mini.className = 'preview-mini-card';
+            mini.style.opacity = app.active ? '1' : '0.45';
+            mini.textContent = app.name;
+            previewGrid.appendChild(mini);
+          });
         }
       }
 
       /* --------------------------------------------------------------------
-         7. NAVIGASI & PANEL ADMINISTRATOR
+         7. NAVIGASI HALAMAN & PANEL ADMIN
          -------------------------------------------------------------------- */
       function switchView(viewId) {
         document.querySelectorAll('.page-view').forEach((sec) => {
@@ -2434,12 +2888,17 @@
         document.querySelectorAll('.nav-item').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.view === viewId);
         });
+        if (viewId === 'view-admin') {
+          updateAdminAuthUI();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function updateAdminAuthUI() {
         const loginPanel = document.getElementById('admin-login-panel');
         const dashPanel = document.getElementById('admin-dashboard-panel');
+        if (!loginPanel || !dashPanel) return;
+
         if (isAdminLoggedIn) {
           loginPanel.style.display = 'none';
           dashPanel.style.display = 'block';
@@ -2451,27 +2910,41 @@
       }
 
       function populateAdminForms() {
-        // 1. Identitas
-        document.getElementById('cfg-app-name').value = appConfig.identity.appName || '';
-        document.getElementById('cfg-school-name').value = appConfig.identity.schoolName || '';
-        document.getElementById('cfg-app-desc').value = appConfig.identity.description || '';
+        // 1. Formulir Identitas
+        const cfgAppName = document.getElementById('cfg-app-name');
+        const cfgSchoolName = document.getElementById('cfg-school-name');
+        const cfgAppDesc = document.getElementById('cfg-app-desc');
+        if (cfgAppName) cfgAppName.value = appConfig.identity.appName;
+        if (cfgSchoolName) cfgSchoolName.value = appConfig.identity.schoolName;
+        if (cfgAppDesc) cfgAppDesc.value = appConfig.identity.description;
 
-        // 2. Keamanan & GAS
-        document.getElementById('sec-new-user').value = appConfig.admin.username || 'admin';
-        document.getElementById('cfg-gas-url').value = (appConfig.sync && appConfig.sync.gasUrl) ? appConfig.sync.gasUrl : DEFAULT_GAS_URL;
+        // 2. Formulir Keamanan & URL GAS
+        const secNewUser = document.getElementById('sec-new-user');
+        const cfgGasUrl = document.getElementById('cfg-gas-url');
+        if (secNewUser) secNewUser.value = appConfig.admin.username;
+        if (cfgGasUrl) cfgGasUrl.value = (appConfig.sync && appConfig.sync.gasUrl) ? appConfig.sync.gasUrl : DEFAULT_GAS_URL;
 
-        // 3. Empat Subaplikasi
+        // 3. Daftar Subaplikasi (Dinamis + Pilihan 20 Ikon)
         const listEl = document.getElementById('subapps-form-list');
+        if (!listEl) return;
         listEl.innerHTML = '';
 
         appConfig.apps.forEach((app, index) => {
+          const iconMeta = getAppIconMeta(app.icon);
+          let currentIconKey = iconMeta.key;
+
           const card = document.createElement('div');
           card.className = 'subapp-config-card';
           card.innerHTML = `
             <div class="subapp-config-head">
-              <div>
-                <div style="font-weight:700;font-size:0.92rem;">${index + 1}. ${escapeHtml(app.name)}</div>
-                <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(app.description)}</div>
+              <div class="subapp-head-left">
+                <div class="subapp-mini-icon ${iconMeta.gold ? 'accent-gold' : ''}" id="app-mini-icon-${index}">
+                  ${iconMeta.svg}
+                </div>
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:0.92rem;">${index + 1}. ${escapeHtml(app.name)}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(app.description)}</div>
+                </div>
               </div>
               <label class="switch-wrap" title="Aktifkan atau nonaktifkan aplikasi">
                 <input type="checkbox" class="switch-input" id="app-active-${index}" ${app.active ? 'checked' : ''}>
@@ -2483,15 +2956,48 @@
               <input type="text" id="app-name-${index}" class="form-control" value="${escapeHtml(app.name)}" required>
             </div>
             <div class="form-group">
+              <label class="form-label" for="app-desc-${index}">Deskripsi Singkat</label>
+              <input type="text" id="app-desc-${index}" class="form-control" value="${escapeHtml(app.description)}" maxlength="90">
+            </div>
+            <div class="form-group">
               <label class="form-label" for="app-url-${index}">URL Aplikasi (https://...)</label>
               <input type="url" id="app-url-${index}" class="form-control" placeholder="https://contoh-aplikasi.sekolah.sch.id" value="${escapeHtml(app.url)}">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ikon Aplikasi</label>
+              <div class="icon-picker-trigger-row">
+                <span style="font-size:0.82rem;font-weight:600;" id="app-icon-label-${index}">Terpilih: ${escapeHtml(iconMeta.label)}</span>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-icon-${index}">Pilih Ikon (20)</button>
+              </div>
+              <div class="icon-picker-collapse" id="app-icon-collapse-${index}">
+                <div class="icon-picker-grid" id="app-icon-grid-${index}"></div>
+              </div>
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-sm" data-save-app="${index}">Simpan</button>
               <button type="button" class="btn btn-outline btn-sm" data-test-app="${index}">Uji Coba URL</button>
+              <button type="button" class="btn btn-danger btn-sm" data-delete-app="${index}" style="margin-left:auto;">Hapus</button>
             </div>
           `;
           listEl.appendChild(card);
+
+          // Render pemilih 20 ikon pada kartu edit aplikasi
+          const iconGridEl = card.querySelector(`#app-icon-grid-${index}`);
+          const iconCollapseEl = card.querySelector(`#app-icon-collapse-${index}`);
+          const iconLabelEl = card.querySelector(`#app-icon-label-${index}`);
+          const miniIconEl = card.querySelector(`#app-mini-icon-${index}`);
+
+          renderIconPicker(iconGridEl, currentIconKey, (pickedKey) => {
+            currentIconKey = pickedKey;
+            const pickedMeta = getAppIconMeta(pickedKey);
+            iconLabelEl.textContent = `Terpilih: ${pickedMeta.label}`;
+            miniIconEl.innerHTML = pickedMeta.svg;
+            miniIconEl.className = 'subapp-mini-icon' + (pickedMeta.gold ? ' accent-gold' : '');
+          });
+
+          card.querySelector(`#btn-toggle-icon-${index}`).addEventListener('click', () => {
+            iconCollapseEl.classList.toggle('open');
+          });
 
           // Toggle aktif/nonaktif langsung memperbarui label & menyimpan
           const toggleEl = card.querySelector(`#app-active-${index}`);
@@ -2507,6 +3013,7 @@
           // Tombol simpan per aplikasi
           card.querySelector(`[data-save-app="${index}"]`).addEventListener('click', () => {
             const newName = card.querySelector(`#app-name-${index}`).value.trim();
+            const newDesc = card.querySelector(`#app-desc-${index}`).value.trim();
             const newUrl = card.querySelector(`#app-url-${index}`).value.trim();
 
             if (!newName) {
@@ -2519,7 +3026,9 @@
             }
 
             appConfig.apps[index].name = newName;
+            appConfig.apps[index].description = newDesc || 'Layanan Digital Sekolah';
             appConfig.apps[index].url = newUrl;
+            appConfig.apps[index].icon = currentIconKey;
             appConfig.apps[index].active = toggleEl.checked;
 
             if (saveConfig(true)) {
@@ -2537,6 +3046,26 @@
               return;
             }
             window.open(testUrl, '_blank', 'noopener,noreferrer');
+          });
+
+          // Tombol hapus subaplikasi
+          card.querySelector(`[data-delete-app="${index}"]`).addEventListener('click', () => {
+            if (appConfig.apps.length <= 1) {
+              showToast('Minimal harus tersisa 1 layanan aplikasi pada beranda', 'warning');
+              return;
+            }
+            showConfirmModal(
+              'Hapus Subaplikasi',
+              `Apakah Anda yakin ingin menghapus "${app.name}" dari halaman beranda?`,
+              () => {
+                appConfig.apps.splice(index, 1);
+                if (saveConfig(true)) {
+                  renderDashboardCards();
+                  populateAdminForms();
+                  showToast(`Layanan "${app.name}" berhasil dihapus`, 'success');
+                }
+              }
+            );
           });
         });
 
@@ -2633,6 +3162,386 @@
       }
 
       /* --------------------------------------------------------------------
+         8B. GENERATOR PDF PANDUAN PENGGUNA (PURE VANILLA JS - A4 PORTRAIT)
+         -------------------------------------------------------------------- */
+      function sanitizePdfText(str) {
+        return String(str || '')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2013\u2014]/g, '-')
+          .replace(/\u2026/g, '...')
+          .replace(/\u2022/g, '*')
+          .replace(/\u25AA/g, '-')
+          .replace(/\u2192/g, '->')
+          .replace(/\u2713/g, '[v]')
+          .replace(/\u2717/g, '[x]')
+          .replace(/\u00F7/g, '/')
+          .replace(/\u00D7/g, 'x')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/\\/g, '\\\\')
+          .replace(/\(/g, '\\(')
+          .replace(/\)/g, '\\)');
+      }
+
+      function wrapPdfLines(rawText, fontSize, isBold, maxWidth) {
+        const clean = String(rawText || '')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2013\u2014]/g, '-')
+          .replace(/\u2026/g, '...')
+          .replace(/\u2022/g, '*')
+          .replace(/\u25AA/g, '-')
+          .replace(/\u2192/g, '->')
+          .replace(/\u2713/g, '[v]')
+          .replace(/\u2717/g, '[x]')
+          .replace(/\u00F7/g, '/')
+          .replace(/\u00D7/g, 'x')
+          .replace(/[^\x20-\x7E]/g, ' ');
+
+        const charWidth = fontSize * (isBold ? 0.54 : 0.49);
+        const maxChars = Math.max(18, Math.floor(maxWidth / charWidth));
+        const words = clean.split(/\s+/).filter(Boolean);
+        const lines = [];
+        let current = '';
+
+        words.forEach((word) => {
+          if (!current) {
+            current = word;
+          } else if ((current.length + 1 + word.length) <= maxChars) {
+            current += ' ' + word;
+          } else {
+            lines.push(current);
+            current = word;
+          }
+        });
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+      }
+
+      function buildGuidePdfBlob(guideDoc) {
+        const PAGE_W = 595;
+        const PAGE_H = 842;
+        const MARGIN_X = 48;
+        const CONTENT_W = PAGE_W - (MARGIN_X * 2);
+        const TOP_Y = 786;
+        const BOTTOM_Y = 58;
+
+        const pages = [];
+        let cmds = [];
+        let y = TOP_Y;
+
+        function startNewPage() {
+          if (cmds.length > 0) pages.push(cmds);
+          cmds = [];
+          y = TOP_Y;
+        }
+
+        function ensureSpace(heightNeeded) {
+          if (y - heightNeeded < BOTTOM_Y) {
+            startNewPage();
+          }
+        }
+
+        function drawText(text, x, yPos, font, size, r, g, b) {
+          cmds.push(`BT /${font} ${size} Tf ${r} ${g} ${b} rg 1 0 0 1 ${x} ${yPos} Tm (${sanitizePdfText(text)}) Tj ET`);
+        }
+
+        // Banner Judul Halaman 1
+        cmds.push(`0.06 0.16 0.29 rg ${MARGIN_X} ${y - 96} ${CONTENT_W} 102 re f`);
+        cmds.push(`0.96 0.62 0.04 rg ${MARGIN_X} ${y - 96} ${CONTENT_W} 5 re f`);
+        drawText(guideDoc.badge, MARGIN_X + 16, y - 16, 'F2', 8.5, 0.99, 0.85, 0.45);
+
+        const titleLines = wrapPdfLines(guideDoc.title, 15, true, CONTENT_W - 32);
+        let titleY = y - 38;
+        titleLines.slice(0, 2).forEach((ln) => {
+          drawText(ln, MARGIN_X + 16, titleY, 'F2', 15, 1, 1, 1);
+          titleY -= 19;
+        });
+
+        const subLines = wrapPdfLines(guideDoc.subtitle, 9, false, CONTENT_W - 32);
+        let subY = Math.min(titleY - 2, y - 68);
+        subLines.slice(0, 2).forEach((ln) => {
+          drawText(ln, MARGIN_X + 16, subY, 'F1', 9, 0.86, 0.91, 0.98);
+          subY -= 12;
+        });
+        y -= 116;
+
+        // Render seluruh blok isi panduan
+        guideDoc.blocks.forEach((blk) => {
+          if (blk.type === 'h1') {
+            const lines = wrapPdfLines(blk.text, 11.5, true, CONTENT_W - 14);
+            const blockH = (lines.length * 15) + 18;
+            ensureSpace(blockH + 24);
+            y -= 8;
+            cmds.push(`0.93 0.96 0.99 rg ${MARGIN_X} ${y - (lines.length * 15) - 4} ${CONTENT_W} ${(lines.length * 15) + 10} re f`);
+            cmds.push(`0.06 0.16 0.29 rg ${MARGIN_X} ${y - (lines.length * 15) - 4} 4 ${(lines.length * 15) + 10} re f`);
+            lines.forEach((ln) => {
+              drawText(ln, MARGIN_X + 12, y - 8, 'F2', 11.5, 0.06, 0.16, 0.29);
+              y -= 15;
+            });
+            y -= 10;
+          } else if (blk.type === 'h2') {
+            const lines = wrapPdfLines(blk.text, 10, true, CONTENT_W);
+            ensureSpace((lines.length * 14) + 16);
+            y -= 5;
+            lines.forEach((ln) => {
+              drawText(ln, MARGIN_X, y - 4, 'F2', 10, 0.12, 0.29, 0.52);
+              y -= 14;
+            });
+            y -= 3;
+          } else if (blk.type === 'note') {
+            const lines = wrapPdfLines(blk.text, 9, false, CONTENT_W - 20);
+            const boxH = (lines.length * 12.5) + 14;
+            ensureSpace(boxH + 8);
+            cmds.push(`0.99 0.96 0.89 rg ${MARGIN_X} ${y - boxH + 4} ${CONTENT_W} ${boxH} re f`);
+            cmds.push(`0.96 0.62 0.04 rg ${MARGIN_X} ${y - boxH + 4} 3.5 ${boxH} re f`);
+            let ny = y - 10;
+            lines.forEach((ln) => {
+              drawText(ln, MARGIN_X + 12, ny, 'F1', 9, 0.25, 0.18, 0.05);
+              ny -= 12.5;
+            });
+            y -= (boxH + 8);
+          } else if (blk.type === 'li') {
+            const lines = wrapPdfLines(blk.text, 9.3, false, CONTENT_W - 18);
+            ensureSpace((lines.length * 13) + 4);
+            lines.forEach((ln, idx) => {
+              if (idx === 0) {
+                drawText('-', MARGIN_X + 6, y - 4, 'F2', 9.3, 0.06, 0.16, 0.29);
+              }
+              drawText(ln, MARGIN_X + 16, y - 4, 'F1', 9.3, 0.14, 0.18, 0.24);
+              y -= 13;
+            });
+            y -= 2;
+          } else {
+            const lines = wrapPdfLines(blk.text, 9.5, false, CONTENT_W);
+            ensureSpace((lines.length * 13.5) + 6);
+            lines.forEach((ln) => {
+              drawText(ln, MARGIN_X, y - 4, 'F1', 9.5, 0.14, 0.18, 0.24);
+              y -= 13.5;
+            });
+            y -= 5;
+          }
+        });
+
+        if (cmds.length > 0) pages.push(cmds);
+
+        // Tambahkan Header Tipis (hal > 1) & Footer Nomor Halaman
+        const totalPages = pages.length;
+        const pageStreams = pages.map((pCmds, idx) => {
+          const extras = [];
+          if (idx > 0) {
+            extras.push(`0.85 0.88 0.92 RG 0.6 w ${MARGIN_X} 810 m ${PAGE_W - MARGIN_X} 810 l S`);
+            extras.push(`BT /F1 8 Tf 0.42 0.48 0.56 rg 1 0 0 1 ${MARGIN_X} 816 Tm (${sanitizePdfText(guideDoc.shortHeader)}) Tj ET`);
+          }
+          extras.push(`0.85 0.88 0.92 RG 0.6 w ${MARGIN_X} 44 m ${PAGE_W - MARGIN_X} 44 l S`);
+          extras.push(`BT /F1 8 Tf 0.42 0.48 0.56 rg 1 0 0 1 ${MARGIN_X} 31 Tm (${sanitizePdfText('SDN TELADAN SUPER APP - Panduan Pengguna Resmi')}) Tj ET`);
+          const pageLabel = `Halaman ${idx + 1} dari ${totalPages}`;
+          extras.push(`BT /F2 8 Tf 0.42 0.48 0.56 rg 1 0 0 1 ${PAGE_W - MARGIN_X - 78} 31 Tm (${sanitizePdfText(pageLabel)}) Tj ET`);
+          return pCmds.concat(extras).join('\n');
+        });
+
+        // Susun Struktur Biner PDF 1.4
+        const objects = [];
+        const pageObjIds = [];
+        for (let i = 0; i < totalPages; i++) {
+          pageObjIds.push(5 + (i * 2));
+        }
+
+        objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${totalPages} >>\nendobj\n`);
+        objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n');
+        objects.push('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n');
+
+        pageStreams.forEach((streamStr, i) => {
+          const pageId = 5 + (i * 2);
+          const contentId = pageId + 1;
+          objects.push(
+            `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`
+          );
+          objects.push(
+            `${contentId} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`
+          );
+        });
+
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        objects.forEach((objStr) => {
+          offsets.push(pdf.length);
+          pdf += objStr;
+        });
+
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n`;
+        pdf += '0000000000 65535 f \n';
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+        return new Blob([pdf], { type: 'application/pdf' });
+      }
+
+      function triggerPdfDownload(filename, guideDoc) {
+        try {
+          const blob = buildGuidePdfBlob(guideDoc);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(`Berhasil mengunduh ${filename}`, 'success');
+        } catch (err) {
+          console.error('Gagal membuat file PDF panduan:', err);
+          showToast('Gagal mengunduh file PDF panduan', 'error');
+        }
+      }
+
+      const GUIDE_DOC_KAIH = {
+        badge: 'DOKUMENTASI RESMI & BUKU PETUNJUK OPERASIONAL',
+        title: 'PANDUAN LENGKAP APLIKASI JURNAL KAIH',
+        subtitle: 'Jurnal 7 Kebiasaan Anak Indonesia Hebat & Pemantauan Karakter Harian Siswa',
+        shortHeader: 'Panduan Penggunaan Aplikasi Jurnal KAIH',
+        blocks: [
+          { type: 'p', text: 'Panduan praktis, terstruktur, dan mudah dipahami untuk seluruh pengguna aplikasi: Siswa/Orang Tua dalam pelaporan kebiasaan harian, Guru/Wali Kelas dalam pemantauan serta cetak laporan PDF profesional, dan Admin Sekolah dalam pengelolaan Data Master serta pengaturan sistem.' },
+          { type: 'li', text: 'Peruntukan: Siswa / Orang Tua, Guru / Wali Kelas, dan Admin Sekolah.' },
+          { type: 'li', text: 'Platform Aplikasi: Web App (HTML/JS) terintegrasi Google Sheets & Google Apps Script (Arsitektur Hybrid).' },
+          { type: 'li', text: 'Fitur Unggulan: Validasi Salat 5 Waktu, Pembagi Adil Fleksibel, Antrean Offline, Unduh PDF A4 & Rekap Analisis.' },
+
+          { type: 'h1', text: 'BAB 1 - PENGENALAN APLIKASI, HAK AKSES & CARA KERJA SISTEM' },
+          { type: 'p', text: 'Aplikasi Jurnal Kebiasaan Harian Siswa dirancang untuk memudahkan pemantauan 7 Kebiasaan Anak Indonesia Hebat (Bangun Pagi, Beribadah, Berolahraga, Makan Sehat & Bergizi, Gemar Belajar, Bermasyarakat, dan Tidur Cepat) secara digital, cepat, dan terhubung langsung dengan Google Sheets sekolah.' },
+          { type: 'h2', text: '1.1 Matriks Hak Akses Berdasarkan Peran' },
+          { type: 'li', text: 'Siswa / Orang Tua: Akses penuh pada menu Isi Jurnal harian.' },
+          { type: 'li', text: 'Guru / Wali Kelas: Akses penuh pada Isi Jurnal, Dashboard, Rekap Laporan & Analisis PDF/Excel, Rincian Kategori & PDF A4 Per Siswa, serta Edit & Hapus Data Laporan.' },
+          { type: 'li', text: 'Admin Sekolah: Seluruh hak akses Guru ditambah menu khusus Data Master (Guru & Siswa) serta Pengaturan Sekolah & Database.' },
+          { type: 'h2', text: '1.2 Mengenal Arsitektur Hybrid (Cepat & Anti-Gagal)' },
+          { type: 'li', text: 'Sinkronisasi Otomatis Data Master: Daftar Guru dan Siswa diperiksa otomatis dan disimpan di cache lokal perangkat selama 7 hari dengan kontrol versi (MASTER_VERSION).' },
+          { type: 'li', text: 'Sinkronisasi Manual Laporan Jurnal: Pengambilan data laporan terbaru dilakukan melalui tombol Sinkronisasi agar kuota hemat dan layar tetap cepat.' },
+          { type: 'li', text: 'Antrean Offline (Anti Hilang Data): Jika sinyal putus saat mengirim, laporan tersimpan di Antrean Offline dan otomatis terkirim saat koneksi kembali normal.' },
+          { type: 'li', text: 'Perlindungan Pengiriman Serentak: Dilengkapi mekanisme antrean server dan retry otomatis agar pengiriman massal tidak saling menimpa.' },
+
+          { type: 'h1', text: 'BAB 2 - PANDUAN PENGGUNAAN UNTUK SISWA & ORANG TUA' },
+          { type: 'p', text: 'Siswa (didampingi Orang Tua/Wali di rumah) cukup membuka tautan aplikasi melalui browser HP (Chrome/Safari) atau komputer tanpa login rumit. Halaman utama langsung mengarah pada menu Isi Jurnal.' },
+          { type: 'h2', text: '2.1 Langkah-Langkah Mengisi Jurnal Harian' },
+          { type: 'li', text: '1. Buka Tautan Aplikasi yang dibagikan Wali Kelas hingga layar pembuka selesai memuat daftar kelas dan nama siswa.' },
+          { type: 'li', text: '2. Pilih Identitas Siswa: Pilih Kelas terlebih dahulu, lalu pilih Nama Siswa, dan pastikan Tanggal Laporan sudah sesuai.' },
+          { type: 'li', text: '3. Centang 7 Kebiasaan Harian: (A) Bangun Pagi, (B) Beribadah (pilih Beragama Islam / Non-Islam), (C) Berolahraga, (D) Makan Sehat & Bergizi, (E) Gemar Belajar, (F) Bermasyarakat, dan (G) Tidur Cepat.' },
+          { type: 'li', text: '4. Periksa Kembali Isian lalu tekan tombol Kirim Laporan / Simpan Jurnal hingga muncul notifikasi berhasil.' },
+          { type: 'li', text: '5. Kirim Salinan ke WhatsApp (Opsional) ke Wali Kelas dengan satu kali klik.' },
+          { type: 'h2', text: '2.2 Aturan Khusus Pengisian Bagian B. Beribadah (Salat 5 Waktu)' },
+          { type: 'note', text: 'PERHATIAN BAGI SISWA BERAGAMA ISLAM: Jika radio button Beragama Islam dipilih, WAJIB mencentang minimal satu waktu salat (Subuh, Dzuhur, Ashar, Maghrib, Isya) ATAU memilih Tidak Sholat (Berhalangan). Opsi Tidak Sholat bersifat saling eksklusif dengan 5 waktu salat. Untuk siswa Non-Islam, pilih radio button Non-Islam agar daftar salat 5 waktu disembunyikan.' },
+          { type: 'h2', text: '2.3 Jika Sinyal Internet Putus Saat Mengirim (Antrean Offline)' },
+          { type: 'li', text: 'Laporan otomatis tersimpan sementara di Antrean Offline browser HP dan akan terkirim ulang otomatis saat internet kembali stabil.' },
+          { type: 'li', text: 'Jangan menghapus cache/data browser sebelum status laporan menunjukkan berhasil terkirim ke server.' },
+
+          { type: 'h1', text: 'BAB 3 - PANDUAN PENGGUNAAN UNTUK GURU & WALI KELAS' },
+          { type: 'h2', text: '3.1 Login & Sinkronisasi Data Laporan' },
+          { type: 'li', text: 'Klik tombol Login di pojok atas, masukkan Username & Password Guru dari Admin Sekolah.' },
+          { type: 'li', text: 'Klik tombol Sinkronisasi Data pada menu Rekap Laporan/Dashboard untuk menarik laporan terbaru dari Google Sheets dan tunggu hingga indikator loading selesai.' },
+          { type: 'h2', text: '3.2 Menu Dashboard & Rekap Laporan' },
+          { type: 'li', text: 'Filter Fleksibel: Saring berdasarkan Periode (Harian, Bulanan, Semester, Tahunan, Semua Waktu), Kelas, dan kolom Target Hari (Pembagi).' },
+          { type: 'li', text: 'Target Hari (Pembagi Fleksibel): Isi jumlah hari efektif (misal 22 hari bulanan atau 120/140 hari semester). Jika dikosongkan, sistem otomatis memakai Mode Aktual. Untuk filter Harian, pembagi otomatis bernilai 1 hari.' },
+          { type: 'li', text: 'Detail, Edit & Hapus: Klik Detail untuk melihat rincian harian, Edit untuk memperbaiki salah input orang tua, atau Hapus untuk laporan duplikat.' },
+          { type: 'li', text: 'Pengingat WA & Ekspor Excel: Gunakan Kirim WA Belum Lapor untuk mengingatkan siswa yang belum melapor, Kirim Rekap ke WA, dan Ekspor Excel (.xlsx).' },
+          { type: 'h2', text: '3.3 Unduh PDF Rekap Analisis & PDF 1 Lembar A4 Per Siswa' },
+          { type: 'li', text: 'PDF Rekap & Analisis: Berisi Kop Sekolah, 4 KPI Cards, Distribusi Predikat & Grafik Batang, Analisis 7 Kebiasaan + Salat 5 Waktu, Narasi Rekomendasi Otomatis, serta Tabel Rekapitulasi & Pengesahan.' },
+          { type: 'li', text: 'PDF Per Siswa (1 Lembar A4) & PDF 1 Kelas: Pada menu Rincian Kategori, pilih 1 siswa lalu klik Unduh PDF Per Siswa (A4), atau pilih 1 kelas lalu klik Unduh PDF 1 Kelas (Per Siswa) untuk menghasilkan 1 file PDF vektor tajam pas 1 lembar A4 per siswa.' },
+
+          { type: 'h1', text: 'BAB 4 - PANDUAN PENGGUNAAN UNTUK ADMIN SEKOLAH' },
+          { type: 'li', text: 'Data Master Guru: Kelola daftar Guru, Kelas Ampuan, NIP, Username, dan Password. Nama Wali Kelas otomatis tampil di blok tanda tangan PDF Per Siswa.' },
+          { type: 'li', text: 'Data Master Siswa & Keamanan NISN: Input/impor Nama Lengkap, NIS/NISN, dan Kelas. Angka nol (0) di depan NISN dijaga otomatis agar tidak hilang. Jika mengedit di Google Sheets, gunakan format Plain Text atau awali tanda kutip satu (\').' },
+          { type: 'li', text: 'Pengaturan Sekolah: Atur Nama & Alamat Sekolah, Logo Sekolah, Tahun Ajaran & Semester, Target Hari default (opsional), dan URL Web App GAS.' },
+          { type: 'note', text: 'PRAKTIK TERBAIK ADMIN: Lakukan backup rutin (Make a copy) Google Sheets setiap akhir bulan, ganti password berkala, dan lakukan 1 kali uji kirim laporan serta unduh PDF setiap awal semester.' },
+
+          { type: 'h1', text: 'BAB 5 - PERHITUNGAN PERSENTASE & PREDIKAT KARAKTER' },
+          { type: 'li', text: 'Mode Target Hari (Pembagi Adil): Persentase = (Total Skor Laporan / Target Hari) x 100% (maksimal 100%). Membedakan secara adil siswa yang rutin melapor dan jarang melapor.' },
+          { type: 'li', text: 'Mode Aktual (Tanpa Target Tetap): Persentase = (Total Skor Laporan / Jumlah Laporan Masuk) x 100%.' },
+          { type: 'li', text: 'Skala Predikat: Sangat Baik (86% - 100%), Baik (71% - 85%), Cukup (56% - 70%), Perlu Pembinaan (1% - 55%), dan Belum Lapor (0% / 0 laporan).' },
+
+          { type: 'h1', text: 'BAB 6 - TANYA JAWAB & PEMECAHAN MASALAH CEPAT (FAQ)' },
+          { type: 'li', text: 'Tombol Kirim tidak memproses saat memilih Beragama Islam: Centang minimal 1 waktu salat (Subuh-Isya) atau pilih Tidak Sholat (Berhalangan).' },
+          { type: 'li', text: 'Nama siswa baru belum muncul: Pastikan Admin sudah menyimpan di Data Master, lalu muat ulang (refresh) aplikasi.' },
+          { type: 'li', text: 'Laporan baru belum terlihat di Rekap Laporan: Klik tombol Sinkronisasi pada menu Rekap Laporan untuk menarik data terbaru.' },
+          { type: 'li', text: 'Muncul angka target besar (misal 0 / 12.000) di Rincian Kategori: Filter berada pada Semua Kelas/Semua Siswa dengan Target Hari terisi. Pilih 1 Kelas atau 1 Siswa, atau kosongkan Target Hari.' },
+          { type: 'li', text: 'Gagal unduh PDF Per Siswa: Pilih 1 nama siswa di dropdown terlebih dahulu, atau gunakan tombol Unduh PDF 1 Kelas.' }
+        ]
+      };
+
+      const GUIDE_DOC_MANAJEMEN = {
+        badge: 'BUKU PANDUAN PENGGUNAAN APLIKASI - EDISI PUBLIKASI',
+        title: 'PANDUAN APLIKASI MANAJEMEN SEKOLAH',
+        subtitle: 'Sistem Informasi Kehadiran, Surat Digital, Arsip, Surat Resmi, DUK & Backup Drive',
+        shortHeader: 'Panduan Penggunaan Aplikasi Manajemen Sekolah',
+        blocks: [
+          { type: 'p', text: 'Dokumen ini disusun sebagai acuan resmi bagi Guru (Wali Kelas / Guru Mapel), Admin Tata Usaha (Operator Sekolah), Kepala Sekolah, dan Orang Tua agar dapat mengoperasikan aplikasi Manajemen Sekolah secara mandiri, cepat, dan aman.' },
+          { type: 'li', text: 'Arsitektur Sistem: Web App Hybrid (Cache Lokal Instan + Google Spreadsheet + Google Drive).' },
+          { type: 'li', text: 'Peta Bacaan: Orang Tua (Bab 1-2), Guru/Wali Kelas (Bab 1-3 & 6), Kepala Sekolah (Bab 1, 3, 4), Admin TU/Operator (Seluruh Bab 1-6).' },
+
+          { type: 'h1', text: 'BAB 1 - PENGENALAN APLIKASI & CARA KERJA SISTEM' },
+          { type: 'p', text: 'Manajemen Sekolah adalah aplikasi web terpadu untuk mencatat kehadiran siswa, memproses laporan absensi bulanan hingga tahunan, menerima surat izin digital dari orang tua, serta mengelola administrasi tata usaha (Arsip Digital, Surat Resmi, dan DUK).' },
+          { type: 'h2', text: '1.1 Cara Kerja Metode Hybrid (Loading Instan & Real-Time)' },
+          { type: 'li', text: 'Pembukaan Pertama: Mengunduh data dari Google Spreadsheet (1-3 detik) lalu menyimpannya ke cache lokal perangkat.' },
+          { type: 'li', text: 'Pembukaan Berikutnya (Instan): Data langsung tampil dalam < 0,3 detik dari cache lokal sambil memeriksa pembaruan di latar belakang (background sync).' },
+          { type: 'li', text: 'Write-Through & Google Drive: Setiap simpan/ubah/hapus langsung tersinkron ke Spreadsheet, sementara dokumen unggahan tersimpan otomatis di folder Google Drive sekolah.' },
+          { type: 'h2', text: '1.2 Pembagian Hak Akses Pengguna' },
+          { type: 'li', text: 'Publik / Orang Tua: Halaman Awal, Statistik Sekolah, dan Kirim Surat Izin Digital (tanpa login).' },
+          { type: 'li', text: 'Guru Standar: Dashboard, Input/Scan Absensi, Rekap & Laporan Absensi kelas yang diampu, serta Kelola Surat Izin Masuk.' },
+          { type: 'li', text: 'Guru Full Fitur: Ditambah akses modul Arsip Digital, Surat Resmi, dan DUK sesuai izin Admin.' },
+          { type: 'li', text: 'Admin TU / Operator: Akses penuh seluruh kelas, Data Siswa, Akun Guru, Arsip, Surat Resmi, DUK, Pengaturan Sekolah, serta Backup & Restore Drive.' },
+
+          { type: 'h1', text: 'BAB 2 - HALAMAN AWAL & LAYANAN SURAT IZIN DIGITAL' },
+          { type: 'h2', text: '2.1 Cara Mengirim Surat Izin Digital (Orang Tua / Wali Murid)' },
+          { type: 'li', text: '1. Pada Halaman Awal aplikasi, klik tombol Kirim Surat Digital (tidak perlu akun/password).' },
+          { type: 'li', text: '2. Pilih Kelas anak, lalu pilih Nama Siswa (Tujuan Surat terisi otomatis sesuai Wali Kelas).' },
+          { type: 'li', text: '3. Isi Nama Pengirim/Orang Tua (opsional), pilih Jenis Surat (Sakit/Izin/Lainnya), dan tuliskan keterangan singkat.' },
+          { type: 'li', text: '4. Unggah Lampiran (Opsional, maks. 10 MB): Gunakan Foto Kamera langsung atau Pilih File (foto/PDF).' },
+          { type: 'li', text: '5. Klik Kirim hingga muncul notifikasi berhasil. Berkas otomatis tersimpan di subfolder Surat_Izin Google Drive.' },
+          { type: 'h2', text: '2.2 Cara Masuk (Login) bagi Guru & Admin' },
+          { type: 'li', text: 'Klik Login/Masuk, masukkan Username & Password (gunakan ikon mata untuk memeriksa ketikan). Sistem otomatis membedakan akun Guru dan Admin.' },
+
+          { type: 'h1', text: 'BAB 3 - PANDUAN LENGKAP UNTUK GURU (WALI KELAS / MAPEL)' },
+          { type: 'h2', text: '3.1 Pencatatan Kehadiran Harian (Scan & Input Manual)' },
+          { type: 'li', text: 'Buka menu Absensi / Scan: Pindai kartu QR/Barcode NISN siswa atau pilih siswa secara manual (Hadir, Sakit, Izin, Alpa, Terlambat).' },
+          { type: 'li', text: 'Cegah Data Ganda: Jika siswa dipindai/diinput dua kali pada hari yang sama, sistem otomatis memperbarui waktu dan status tanpa membuat baris ganda.' },
+          { type: 'h2', text: '3.2 Rekap Absensi & Aksi Massal Bertahap (2 Tahap)' },
+          { type: 'li', text: 'Filter data, centang baris siswa yang ingin diubah/dihapus sekaligus, lalu pilih Terapkan Status atau Hapus Massal.' },
+          { type: 'li', text: 'Tahap 1/2: Proses bertahap per 5 baris dengan Script Lock & auto-retry. Tahap 2/2: Sinkronisasi otomatis ulang dari Google Spreadsheet.' },
+          { type: 'note', text: 'PERINGATAN SAAT PROSES MASSAL: Jangan menutup tab browser, berpindah halaman, atau menekan Refresh selama Progress Bar berjalan. Tunggu hingga selesai 100%.' },
+          { type: 'h2', text: '3.3 Laporan Absensi, Cetak Bulanan Resmi & Surat Izin' },
+          { type: 'li', text: 'Gunakan filter Harian, Bulanan, Semester, Tahunan, dan per Kelas. Klik siswa untuk rincian riwayat kehadiran.' },
+          { type: 'li', text: 'Cetak Laporan Bulanan: Klik Laporan Bulanan -> pilih Kelas & Bulan -> Cetak/Print (izinkan Pop-up browser bila jendela cetak tidak langsung terbuka).' },
+          { type: 'li', text: 'Pantau Surat Izin Masuk di menu Surat / Kotak Masuk lengkap dengan tautan foto surat dokter dari Google Drive.' },
+
+          { type: 'h1', text: 'BAB 4 - PANDUAN LENGKAP UNTUK ADMIN TU / OPERATOR' },
+          { type: 'h2', text: '4.1 Keamanan Akun Admin & Data Master' },
+          { type: 'li', text: 'Akun Admin diverifikasi di sisi server (sheet Admin, tidak pernah dikirim ke browser). Segera ubah akun bawaan (admin / admin123) sebelum publikasi.' },
+          { type: 'li', text: 'Data Siswa (sheet Siswa): Kelola ID, NISN, Nama, Kelas, L/P, dan No. HP Orang Tua dengan proteksi angka nol (0) otomatis.' },
+          { type: 'li', text: 'Data Akun Guru (sheet Akun): Atur ID Guru, Username, Password, Kelas Ampuan, dan opsi Full Fitur (true/false).' },
+          { type: 'h2', text: '4.2 Arsip Digital, Surat Resmi & DUK Pegawai (Google Drive)' },
+          { type: 'li', text: 'Arsip Digital (subfolder Arsip) & Surat Resmi Masuk/Keluar (subfolder Surat_Resmi): Upload langsung maksimal 10 MB atau tempel URL manual.' },
+          { type: 'li', text: 'DUK Pegawai (subfolder DUK): Mencatat 19 biodata & riwayat kepegawaian serta 6 slot lampiran Drive (SK Awal, SK Terakhir, SK Berkala, Sertifikasi, Ijazah, Lampiran Lainnya).' },
+          { type: 'h2', text: '4.3 Pengaturan Sekolah & Backup/Restore (JSON & Drive)' },
+          { type: 'li', text: 'Atur Nama, Alamat, Tahun Pelajaran, Jenjang, Logo, Tema, teks Landing Page, serta jam sesi absensi.' },
+          { type: 'li', text: 'Backup JSON & Drive: Satu klik mengemas 8 jenis data ke file .json (terunduh lokal sekaligus tersimpan ke subfolder Backup di Google Drive). Lakukan minimal 1 kali setiap akhir bulan.' },
+          { type: 'li', text: 'Restore Data: Dapat memulihkan dari File Lokal (.json) maupun langsung memilih cadangan terbaru dari Google Drive.' },
+
+          { type: 'h1', text: 'BAB 5 - CHECKLIST SEBELUM PUBLISH & STRUKTUR DATABASE' },
+          { type: 'li', text: '9 Sheet Database: Admin, Akun, Siswa, Kehadiran, Pengaturan, Arsip, Surat, Surat_Resmi, DUK.' },
+          { type: 'li', text: '5 Subfolder Drive Otomatis: Arsip, Surat_Resmi, DUK, Surat_Izin, dan Backup.' },
+          { type: 'li', text: 'Checklist 6 Langkah: (1) Jalankan authorizeDriveAccess di GAS, (2) Deploy Web App versi terbaru (Execute as: Me, Access: Anyone), (3) Ganti password default Admin, (4) Lengkapi Data Induk, (5) Uji coba surat izin, absen, dan backup, (6) Bagikan tautan & panduan.' },
+
+          { type: 'h1', text: 'BAB 6 - PERTANYAAN UMUM & SOLUSI KENDALA (FAQ)' },
+          { type: 'li', text: 'Data siswa/guru baru belum tampil di HP guru lain: Klik Sinkronisasi / Refresh Data atau tutup lalu buka ulang aplikasi.' },
+          { type: 'li', text: 'Guru gagal login: Cek huruf besar/kecil memakai ikon mata dan pastikan tidak ada spasi ekstra di sheet Akun.' },
+          { type: 'li', text: 'Gagal unggah file ke Google Drive: Pastikan ukuran < 10 MB dan izin authorizeDriveAccess di GAS sudah aktif.' },
+          { type: 'li', text: 'Jendela cetak laporan bulanan tidak terbuka: Izinkan Pop-up (Allow Pop-ups) di pengaturan browser.' },
+          { type: 'li', text: 'Angka 0 di depan NISN/No. HP hilang: Input lewat form aplikasi atau awali tanda kutip satu (\') di Spreadsheet.' }
+        ]
+      };
+
+      /* --------------------------------------------------------------------
          9. INISIALISASI PWA (INSTALL PROMPT & SERVICE WORKER)
          -------------------------------------------------------------------- */
       function initPWA() {
@@ -2706,6 +3615,21 @@
         document.querySelectorAll('.nav-item').forEach((btn) => {
           btn.addEventListener('click', () => switchView(btn.dataset.view));
         });
+
+        // Tombol Unduh 2 File PDF Panduan Pengguna (Halaman Tentang)
+        const btnGuideKaih = document.getElementById('btn-dl-guide-kaih');
+        if (btnGuideKaih) {
+          btnGuideKaih.addEventListener('click', () => {
+            triggerPdfDownload('Panduan_Penggunaan_Aplikasi_Jurnal_KAIH.pdf', GUIDE_DOC_KAIH);
+          });
+        }
+
+        const btnGuideManajemen = document.getElementById('btn-dl-guide-manajemen');
+        if (btnGuideManajemen) {
+          btnGuideManajemen.addEventListener('click', () => {
+            triggerPdfDownload('Panduan_Penggunaan_Aplikasi_Manajemen_Sekolah.pdf', GUIDE_DOC_MANAJEMEN);
+          });
+        }
 
         // Toggle tampilkan/sembunyikan password pada form login admin
         const passInput = document.getElementById('login-password');
@@ -2782,6 +3706,88 @@
               updateLivePreview();
             }
           });
+        });
+
+        // Tombol & Form Tambah Aplikasi Baru
+        const addAppPanel = document.getElementById('add-app-panel');
+        const addAppForm = document.getElementById('add-app-form');
+        const newAppActiveInput = document.getElementById('new-app-active');
+        const newAppActiveLabel = document.getElementById('new-app-active-label');
+        const newAppIconPicker = document.getElementById('new-app-icon-picker');
+
+        const resetAddAppForm = () => {
+          addAppForm.reset();
+          selectedNewAppIcon = 'school';
+          newAppActiveInput.checked = true;
+          newAppActiveLabel.textContent = 'Aktif';
+          renderIconPicker(newAppIconPicker, selectedNewAppIcon, (pickedKey) => {
+            selectedNewAppIcon = pickedKey;
+          });
+        };
+
+        renderIconPicker(newAppIconPicker, selectedNewAppIcon, (pickedKey) => {
+          selectedNewAppIcon = pickedKey;
+        });
+
+        document.getElementById('btn-toggle-add-app').addEventListener('click', () => {
+          const isOpening = !addAppPanel.classList.contains('open');
+          addAppPanel.classList.toggle('open', isOpening);
+          if (isOpening) {
+            document.getElementById('new-app-name').focus();
+          }
+        });
+
+        document.getElementById('btn-cancel-add-app').addEventListener('click', () => {
+          resetAddAppForm();
+          addAppPanel.classList.remove('open');
+        });
+
+        newAppActiveInput.addEventListener('change', () => {
+          newAppActiveLabel.textContent = newAppActiveInput.checked ? 'Aktif' : 'Nonaktif';
+        });
+
+        document.getElementById('btn-test-new-app-url').addEventListener('click', () => {
+          const testUrl = document.getElementById('new-app-url').value.trim();
+          if (!isValidHttpUrl(testUrl)) {
+            showToast('Masukkan URL yang valid (https://...) terlebih dahulu untuk diuji', 'warning');
+            return;
+          }
+          window.open(testUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        addAppForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('new-app-name').value.trim();
+          const desc = document.getElementById('new-app-desc').value.trim();
+          const url = document.getElementById('new-app-url').value.trim();
+          const active = newAppActiveInput.checked;
+
+          if (!name) {
+            showToast('Nama aplikasi wajib diisi', 'error');
+            return;
+          }
+          if (!isValidHttpUrl(url)) {
+            showToast('Masukkan URL aplikasi yang valid (diawali http:// atau https://)', 'error');
+            return;
+          }
+
+          const newApp = {
+            id: 'app-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+            name,
+            description: desc || 'Layanan Digital Sekolah',
+            icon: selectedNewAppIcon,
+            url,
+            active
+          };
+
+          appConfig.apps.push(newApp);
+          if (saveConfig(true)) {
+            renderDashboardCards();
+            populateAdminForms();
+            resetAddAppForm();
+            addAppPanel.classList.remove('open');
+            showToast(`Aplikasi "${name}" berhasil ditambahkan ke Beranda`, 'success');
+          }
         });
 
         // Form Identitas
